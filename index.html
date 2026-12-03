@@ -250,6 +250,47 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
     </div>
   </div>
 
+  <div class="view" id="v-apps" hidden>
+    <div class="eyebrow">Hecho en casa · 2026</div>
+    <h2>Mis apps</h2>
+    <p class="lede">Dos apps para Android que hice para escuchar mejor lo que este Atlas ordena. Las armé con apoyo de Claude, porque lo que había no me calzaba.</p>
+    <section class="block">
+      <div class="eyebrow">Cómo nacieron</div>
+      <h3>Un tiempo sin suscripción</h3>
+      <div style="max-width:70ch">
+        <p>Hubo un tiempo en que, por plata, no pude pagar ninguna suscripción de música: ni YouTube Music ni otra. Conseguí algunos discos en FLAC, que es audio en alta calidad, y los pasé a la microSD del celular. Probé varias apps para escucharlos y ninguna me calzó: o no las entendía, o no hacían lo que necesitaba. Así nació <b>Música HD</b>, un reproductor a mi medida.</p>
+        <p>Con el ecualizador pasó algo parecido. Las buenas opciones son de pago, y para saber qué traían por dentro había que pagar primero; no quería ir probando y desinstalando un montón de apps. Tengo unos <b>Sony ULT Wear (WH-ULT900N)</b>, audífonos de gama media pensados para música más urbana, con muchos graves de fábrica. Yo escucho sobre todo rock, metal, música latina y de autor, así que necesitaba un ajuste propio para eso. Así nació <b>EQ ULT</b>.</p>
+      </div>
+    </section>
+    <section class="block">
+      <div class="eyebrow">Qué hace cada una</div>
+      <h3>Las dos apps</h3>
+      <div class="grid" style="margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))">
+        <div class="card"><div class="eyebrow">Reproductor · Android</div><h3>Música HD</h3>
+          <ul class="plain">
+            <li>Reproduce FLAC y MP3 desde la microSD, con sonido continuo por Bluetooth.</li>
+            <li>Muestra las portadas de cada disco.</li>
+            <li>Trae listas armadas a partir de este Atlas: «Atlas · Del blues al hard rock», «Psicodelia y viaje», «Thrash», «1991, el año que cambió el rock», «Grunge», «Hard rock de los 80», «Rock argentino: Soda y Cerati» y «De noche».</li>
+            <li>Letras sincronizadas que funcionan sin internet, sacadas de lrclib.net.</li>
+            <li>Ecualizador incluido.</li>
+          </ul>
+          <!-- Para activar: cambia data-href por href, borra aria-disabled y el style, y pon «Descargar» como texto. -->
+          <a class="play" data-href="https://github.com/mapardopuq/musica-hd/releases/latest" aria-disabled="true" style="pointer-events:none;background:var(--line);color:var(--muted);cursor:default">Pronto para descargar</a></div>
+        <div class="card"><div class="eyebrow">Ecualizador · Android</div><h3>EQ ULT</h3>
+          <ul class="plain">
+            <li>Ecualiza todo el celular: YouTube, series, redes y cualquier app.</li>
+            <li>Corrige el sonido del audífono con las mediciones públicas de AutoEq.</li>
+            <li>Ecualizador de 9 bandas con 12 perfiles.</li>
+            <li>Perfiles personales hechos con este mismo Atlas, para los géneros que más escucho.</li>
+            <li>Protección para que el sonido no sature.</li>
+          </ul>
+          <!-- Para activar: cambia data-href por href, borra aria-disabled y el style, y pon «Descargar» como texto. -->
+          <a class="play" data-href="https://github.com/mapardopuq/eq-ult/releases/latest" aria-disabled="true" style="pointer-events:none;background:var(--line);color:var(--muted);cursor:default">Pronto para descargar</a></div>
+      </div>
+      <p style="max-width:70ch;color:var(--muted);margin-top:18px">Todavía no están publicadas. Cuando estén listas, las dejaré aquí para quien quiera probarlas.</p>
+    </section>
+  </div>
+
   <div class="view" id="v-parati" hidden>
     <div class="eyebrow">Curado a partir de mis gustos</div>
     <h2>Mi plan 2027</h2>
@@ -6508,7 +6549,7 @@ const SECCIONES=[
  {t:"Explorar",tabs:[["linea","Línea temporal",["linea","genero"]],["mundo","Mundo",["mundo"]],["artistas","Artistas",["artistas","artista"]],["glosario","Glosario",["glosario"]]]},
  {t:"Aprender",tabs:[["escuela","Escuela de escucha",["escuela"]],["entender","Entender a…",["entender-hub","entender"]],["series","Series",["series","metal-evolution","rompan-todo"]],["ingles","Inglés cantando",["ingles"]],["biblioteca","Biblioteca",["biblioteca"]]]},
  {t:"Escuchar",tabs:[["listas","Listas",["listas"]]]},
- {t:"Mi bitácora",tabs:[["historial","Mi historial",["historial"]],["spotify","La era Spotify",["spotify"]],["parati","Mi plan 2027",["parati"]]]}
+ {t:"Mi bitácora",tabs:[["historial","Mi historial",["historial"]],["spotify","La era Spotify",["spotify"]],["parati","Mi plan 2027",["parati"]],["apps","Mis apps",["apps"]]]}
 ];
 function marcarSeccion(view){
   const sec=SECCIONES.find(x=>x.tabs.some(t=>t[2].includes(view)));
@@ -6592,7 +6633,7 @@ function renderIngles(){
   box.addEventListener("change",e=>{const k=e.target.dataset.k;if(k){st[k]=e.target.checked;try{localStorage.setItem("atlas-ingles",JSON.stringify(st))}catch(_){}prog();}});
   prog();
 }
-const VIEWS = ["inicio","parati","mundo","linea","artistas","listas","historial","spotify","glosario","metal-evolution","escuela","series","rompan-todo","biblioteca","ingles"];
+const VIEWS = ["inicio","parati","mundo","linea","artistas","listas","historial","spotify","glosario","metal-evolution","escuela","series","rompan-todo","biblioteca","ingles","apps"];
 function route(){
   let h = (location.hash||"#inicio").slice(1); let view = h, arg = null;
   if (h.startsWith("genero-")) { view = "genero"; arg = h.slice(7); renderGenero(arg); }
