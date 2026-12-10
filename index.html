@@ -61,6 +61,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sync-aviso small{display:block;color:var(--muted);margin-top:6px;font-size:.8rem}
 .autor-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .rockero.autor-retrato{--k:3}
+.logo-galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}
+.logo-galeria figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.logo-galeria img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#F2F3F1}
+.logo-galeria figcaption{padding:8px 10px;font-size:.84rem;color:var(--muted);line-height:1.35}
+.logo-galeria figcaption b{display:block;color:var(--ink);font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.logo-final{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.logo-final img{max-width:min(100%,420px);height:auto;border-radius:12px;image-rendering:pixelated}
 .autor-91{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .rc-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px;max-width:880px}
 @media (min-width:700px){.rc-grid{grid-template-columns:1fr 1fr}}
@@ -335,6 +342,25 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
       <p style="max-width:70ch">2026 fue un año emocionalmente complejo para mí, y se nota en lo que escuché: canciones que acompañan más que canciones que se estudian. No lo cuento para explicarlo todo, sino porque es parte de lo mismo que busca el Atlas: la música también sirve para entender lo que uno vive.</p>
       <p style="max-width:70ch">Camino mucho, casi siempre con audífonos, y caminar me ordena. Este año también aprendí a ir más lento y a hacer una pausa antes de reaccionar: parar, escuchar y después elegir. Creo que eso mismo es escuchar música con atención.</p>
       <blockquote class="card" style="background:var(--soft);border:0;max-width:74ch;margin:16px 0 0;font-size:1.15rem;color:var(--ink)">«El pasado funciona como mapa, no como jaula.»<div style="font-size:.85rem;color:var(--muted);margin-top:6px">Una frase que me acompaña este año, y que explica por qué esto se llama Atlas.</div></blockquote>
+    </section>
+
+        <section class="block">
+      <div class="eyebrow">Detrás del rockero</div>
+      <h2>Cómo nació el logo</h2>
+      <p style="max-width:70ch">El Atlas no tenía logo. Se lo encargamos a ChatGPT, a través de Codex, con Claude escribiendo los pedidos. Hubo cinco rondas. En la primera hubo brújulas y vinilos, y una propuesta se descartó porque se prestaba para otra cosa. Después nos quedamos con un rockero de pelo largo y lo fuimos haciendo más mío.</p>
+      <div class="logo-galeria">
+        <figure><img src="logo/r1-brujula.jpg" alt="Brújula con una onda de sonido" loading="lazy" width="480" height="480"><figcaption><b>Ronda 1</b>Brújula y onda de sonido. Parecía un monitor de pulso.</figcaption></figure>
+        <figure><img src="logo/r2-rockero.jpg" alt="Rockero de pelo largo con la mano en cuernos" loading="lazy" width="480" height="480"><figcaption><b>Ronda 2</b>Aparece el rockero. Me gustó, pero faltaba algo.</figcaption></figure>
+        <figure><img src="logo/r3-oyente.jpg" alt="Rockero con audífonos y los ojos cerrados" loading="lazy" width="480" height="480"><figcaption><b>Ronda 3</b>El oyente: audífonos y ojos cerrados.</figcaption></figure>
+        <figure><img src="logo/r3-pajaritos.jpg" alt="Rockero con pajaritos posados sobre los audífonos" loading="lazy" width="480" height="480"><figcaption><b>Ronda 3</b>Los pajaritos de «Goodbye Blue Sky» sobre los audífonos.</figcaption></figure>
+        <figure><img src="logo/r4-pausa.jpg" alt="Rockero con la mano en el audífono y ondas de sonido" loading="lazy" width="480" height="480"><figcaption><b>Ronda 4</b>Pausa para escuchar.</figcaption></figure>
+      </div>
+      <h3 style="margin-top:22px">Ronda 5: el pixel art</h3>
+      <p style="max-width:70ch">Al final quise algo que no se viera tan «hecho por una IA». Le pedimos a Codex los movimientos en pixel art, como un juego de los 90, en una sola hoja de seis cuadros. Claude los limpió, los ajustó a una grilla de píxeles y los animó. Ese es el rockero que mueve la cabeza arriba a la izquierda.</p>
+      <div class="logo-final">
+        <img src="logo/r5-cuadros.jpg" alt="Hoja con los seis cuadros del rockero en pixel art" loading="lazy" width="720" height="480">
+        <span class="rockero" style="--k:4" aria-hidden="true"></span>
+      </div>
     </section>
 
     <section class="block">
