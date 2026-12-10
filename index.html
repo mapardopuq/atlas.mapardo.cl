@@ -46,6 +46,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu a:hover,.menu a:focus-visible{color:var(--ink);background:var(--soft);outline:none}
 .menu a[aria-current="page"]{color:var(--accent-ink);background:var(--accent)}
 @media (max-width:480px){.menu{gap:0}.menu a{padding:5px 6px;font-size:.72rem;letter-spacing:-.01em}}
+.cuenta{margin-left:auto;position:relative}
+@media (max-width:900px){.brand{order:1}.cuenta{order:2}.menu{order:3;flex-basis:100%}}
+.cuenta-btn{font-family:var(--mono);font-size:.78rem;background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+.cuenta-menu>summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink)}
+.cuenta-menu>summary::-webkit-details-marker{display:none}
+.cuenta-pop{position:absolute;right:0;top:calc(100% + 8px);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:min(270px,86vw);box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:10;font-size:.88rem}
+.cuenta-pop span{display:block;color:var(--muted);margin:4px 0 6px}
+.cuenta-pop a,.cuenta-pop button{display:block;width:100%;text-align:left;margin-top:6px;font-family:var(--mono);font-size:.76rem;background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;color:var(--ink);cursor:pointer;text-decoration:none}
+.cuenta-pop a:hover,.cuenta-pop button:hover{background:var(--soft)}
+.sync-aviso{max-width:74ch;margin:16px 0;padding:12px 16px;border:1px dashed var(--accent);border-radius:10px;background:var(--soft);font-size:.93rem}
+.sync-aviso button{font-family:var(--mono);font-size:.78rem;background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:4px 10px;cursor:pointer;margin:0 2px}
+.sync-aviso small{display:block;color:var(--muted);margin-top:6px;font-size:.8rem}
+.sync-aviso.ok{border-style:solid;border-color:var(--line);background:none;font-size:.86rem;color:var(--muted)}
 main{max-width:1120px;margin:0 auto;padding-block:36px 90px}
 h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(2.3rem,7vw,4.4rem);font-weight:800;font-stretch:112%;letter-spacing:-.025em}
@@ -177,6 +190,7 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
   <nav class="menu" aria-label="Secciones">
     <a href="#inicio">Inicio</a><a href="#linea">Explorar</a><a href="#escuela">Aprender</a><a href="#listas">Escuchar</a><a href="#historial">Mi bitácora</a><a href="https://mapardo.cl/" id="home-link" hidden>← Portada</a>
   </nav>
+  <div class="cuenta" id="cuenta"></div>
 </div></header>
 
 <main class="gut" id="app">
@@ -244,6 +258,7 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
     <div id="pl-all"></div>
   </div>
 
+  <div class="view" id="v-panel" hidden></div>
   <div class="view" id="v-recap" hidden>
     <div class="eyebrow">YouTube Music · resumen del año · leído el 10 de diciembre de 2026</div>
     <h2>Mi Recap 2026</h2>
@@ -6842,7 +6857,7 @@ function renderIngles(){
   box.addEventListener("change",e=>{const k=e.target.dataset.k;if(k){st[k]=e.target.checked;try{localStorage.setItem("atlas-ingles",JSON.stringify(st))}catch(_){}prog();}});
   prog();
 }
-const VIEWS = ["inicio","parati","mundo","linea","artistas","listas","historial","spotify","glosario","metal-evolution","escuela","series","rompan-todo","biblioteca","ingles","docta","apps","recap"];
+const VIEWS = ["inicio","parati","mundo","linea","artistas","listas","historial","spotify","glosario","metal-evolution","escuela","series","rompan-todo","biblioteca","ingles","docta","apps","recap","panel"];
 function route(){
   let h = (location.hash||"#inicio").slice(1); let view = h, arg = null;
   if (h.startsWith("genero-")) { view = "genero"; arg = h.slice(7); renderGenero(arg); }
@@ -6859,5 +6874,119 @@ if (/github\.io$/.test(location.hostname)) document.getElementById("home-link").
 renderME(); renderIngles(); renderDocta(); renderRompan(); renderBiblio(); renderEscuela(); renderHome(); renderTimeline(); renderArtistas(); renderListas(); renderHistorial(); renderSpotify(); renderParaTi(); renderMundo(); renderGlosario();
 window.addEventListener("hashchange", route); route();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderHistorial);
+</script>
+<script type="module">
+// Cuenta del Atlas: entrar con Google, guardar el avance en la nube y panel del autor.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, getDocs, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const app = initializeApp({apiKey:"AIzaSyCw00mkVhqmfIAJWIVD9bMs5IECiNLXEho",authDomain:"atlas-sonoro.firebaseapp.com",projectId:"atlas-sonoro",storageBucket:"atlas-sonoro.firebasestorage.app",messagingSenderId:"609844251981",appId:"1:609844251981:web:ecb4b3f0d6974a35963b04"});
+const auth = getAuth(app), db = getFirestore(app);
+auth.languageCode = "es";
+const AUTOR = "0dc0defccd6e45b5a06e090a58fe2ffd0b86e7e29da91cb9730accb54c51c5b3"; // huella del correo del autor, no el correo
+const VISTAS_CON_AVANCE = ["v-escuela","v-entender","v-docta","v-ingles","v-biblioteca","v-rompan-todo","v-parati"];
+const NOMBRES = {"atlas-ingles":"Inglés cantando","atlas-docta":"Música docta","atlas-escuela":"Escuela de escucha","atlas-52":"Un disco por semana","atlas-rompan":"Rompan todo","atlas-biblioteca":"Biblioteca","atlas-angine":"Entender a Angine de Poitrine"};
+const nombreClave = k => NOMBRES[k] || (k.startsWith("atlas-entender-") ? "Entender a " + k.slice(15).replace(/-/g," ") : k.slice(6));
+const h = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const setRaw = Storage.prototype.setItem;
+let user = null, esAutor = false, timer = null, estadoNube = "";
+
+const leerLocal = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("atlas-")) o[k] = localStorage.getItem(k); } return o; };
+const parse = s => { try { const v = JSON.parse(s); return v && typeof v === "object" && !Array.isArray(v) ? v : null; } catch (e) { return null; } };
+// Lo guardado en la nube manda; lo que solo existe en este navegador se conserva.
+function mezclar(loc, rem) { const a = parse(loc), b = parse(rem); if (!a || !b) return rem ?? loc; return JSON.stringify({...a, ...b}); }
+function resumen(datos) {
+  const r = {};
+  for (const k in datos) {
+    const o = parse(datos[k]); if (!o) continue;
+    const marcas = Object.values(o).filter(v => v === true).length, notas = Object.values(o).filter(v => typeof v === "string" && v.trim()).length;
+    if (marcas || notas) r[k.slice(6)] = {marcas, notas};
+  }
+  return r;
+}
+async function sha(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+async function subir(extra = {}) {
+  if (!user) return;
+  const datos = leerLocal();
+  await setDoc(doc(db, "usuarios", user.uid), {datos, avance: resumen(datos), actualizado: serverTimestamp(), ...extra}, {merge: true});
+}
+
+// Cada vez que el Atlas guarda un avance en este navegador, también se sube a la cuenta.
+Storage.prototype.setItem = function (k, v) {
+  setRaw.call(this, k, v);
+  if (this === localStorage && user && String(k).startsWith("atlas-")) {
+    clearTimeout(timer);
+    timer = setTimeout(() => subir().then(() => { estadoNube = ""; }).catch(() => { estadoNube = "No se pudo guardar en tu cuenta. Revisa tu conexión."; pintar(); }), 1200);
+  }
+};
+
+function pintar() {
+  const c = document.getElementById("cuenta");
+  if (c) c.innerHTML = user
+    ? `<details class="cuenta-menu"><summary aria-label="Tu cuenta">${h((user.displayName || user.email || "Mi cuenta").split(" ")[0])} ▾</summary><div class="cuenta-pop"><b>${h(user.displayName || "")}</b><span>Tu avance se guarda en tu cuenta y lo ves en todos tus aparatos.</span>${esAutor ? `<a href="#panel">Panel: quién entró</a>` : ""}<button type="button" data-acc="salir">Salir</button><button type="button" data-acc="borrar">Borrar mi avance de la nube</button></div></details>`
+    : `<button type="button" class="cuenta-btn" data-acc="entrar">Entrar</button>`;
+  ponerAvisos();
+}
+function ponerAvisos() {
+  const html = user
+    ? `<span aria-hidden="true">✓</span> Tu avance se guarda en tu cuenta (<b>${h(user.displayName || user.email)}</b>) y lo ves en todos tus aparatos.${estadoNube ? ` <b>${h(estadoNube)}</b>` : ""}`
+    : `<b>¿Quieres guardar tu avance?</b> Hoy tus marcas y notas quedan solo en este navegador. <button type="button" data-acc="entrar">Entra con Google</button> y se guardan en tu cuenta, para seguir en el computador o en el teléfono.<small>Al entrar, el autor del Atlas ve tu nombre, tu correo y tu avance. Nada más. Puedes borrarlo cuando quieras.</small>`;
+  for (const id of VISTAS_CON_AVANCE) {
+    const v = document.getElementById(id); if (!v || !v.firstElementChild) continue;
+    let a = v.querySelector(":scope > .sync-aviso, :scope .sync-aviso");
+    if (!a) { a = document.createElement("div"); const ref = v.querySelector(".lede"); ref ? ref.after(a) : v.prepend(a); }
+    a.className = "sync-aviso" + (user ? " ok" : ""); a.innerHTML = html;
+  }
+}
+const fecha = t => { const d = t && t.toDate ? t.toDate() : null; return d ? d.toLocaleDateString("es-CL", {day: "numeric", month: "short", year: "numeric"}) + " · " + d.toLocaleTimeString("es-CL", {hour: "2-digit", minute: "2-digit"}) : "—"; };
+async function panel() {
+  const v = document.getElementById("v-panel"); if (!v || location.hash !== "#panel") return;
+  if (!esAutor) { v.innerHTML = `<div class="eyebrow">Panel</div><h2>Solo para el autor</h2><p class="lede">Esta página muestra quién entró al Atlas con su cuenta de Google. Solo la ve su autor.</p>`; return; }
+  v.innerHTML = `<div class="eyebrow">Panel del autor</div><h2>Quién entró al Atlas</h2><p class="lede">Cargando…</p>`;
+  try {
+    const filas = (await getDocs(collection(db, "usuarios"))).docs.map(d => d.data()).sort((a, b) => (b.ultima?.toMillis?.() || 0) - (a.ultima?.toMillis?.() || 0));
+    const semana = Date.now() - 7 * 864e5, activos = filas.filter(f => (f.ultima?.toMillis?.() || 0) > semana).length, visitas = filas.reduce((n, f) => n + (f.visitas || 0), 0);
+    v.innerHTML = `<div class="eyebrow">Panel del autor · solo tú lo ves</div><h2>Quién entró al Atlas</h2>
+      <p class="lede">Aquí aparecen solo las personas que entraron con Google. Quien visita sin iniciar sesión no queda registrado.</p>
+      <div class="stats"><div class="stat mono"><b>${filas.length}</b><span>personas con cuenta</span></div><div class="stat mono"><b>${activos}</b><span>entraron esta semana</span></div><div class="stat mono"><b>${visitas}</b><span>visitas en total</span></div></div>
+      <div class="grid" style="margin-top:22px">${filas.map(f => { const av = Object.entries(f.avance || {}); return `<div class="card"><h3>${h(f.nombre || "Sin nombre")}</h3><p style="margin:0;color:var(--muted);font-size:.88rem;word-break:break-all">${h(f.correo)}</p><p class="mono" style="font-size:.76rem;margin:.5rem 0 0">Primera vez: ${fecha(f.primera)}<br>Última vez: ${fecha(f.ultima)}<br>Visitas: ${f.visitas || 0}</p>${av.length ? `<div class="chips" style="margin-top:8px">${av.map(([k, x]) => `<span class="chip">${h(nombreClave("atlas-" + k))}: ${x.marcas} marca${x.marcas === 1 ? "" : "s"}${x.notas ? ` · ${x.notas} nota${x.notas === 1 ? "" : "s"}` : ""}</span>`).join("")}</div>` : `<p style="font-size:.85rem;color:var(--muted);margin:.5rem 0 0">Todavía sin avance.</p>`}</div>`; }).join("")}</div>`;
+  } catch (e) { v.innerHTML = `<h2>Quién entró al Atlas</h2><p class="lede">No se pudo cargar el panel. Prueba recargar la página.</p>`; }
+}
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-acc]"); if (!b) return;
+  const acc = b.dataset.acc;
+  if (acc === "entrar") {
+    const p = new GoogleAuthProvider(); p.setCustomParameters({prompt: "select_account"});
+    try { await signInWithPopup(auth, p); } catch (err) { if (/popup-blocked|operation-not-supported/.test(err.code || "")) signInWithRedirect(auth, p); }
+  } else if (acc === "salir") { await signOut(auth); }
+  else if (acc === "borrar") {
+    if (!confirm("¿Borrar tu avance guardado en la nube? Lo que está en este navegador se mantiene.")) return;
+    try { await deleteDoc(doc(db, "usuarios", user.uid)); await signOut(auth); } catch (err) { alert("No se pudo borrar. Prueba de nuevo."); }
+  }
+});
+window.addEventListener("hashchange", () => { ponerAvisos(); panel(); });
+
+onAuthStateChanged(auth, async u => {
+  user = u; esAutor = false;
+  if (u) {
+    esAutor = !!u.email && u.emailVerified && (await sha(u.email.toLowerCase())) === AUTOR;
+    try {
+      const snap = await getDoc(doc(db, "usuarios", u.uid)), rem = (snap.exists() && snap.data().datos) || {}, loc = leerLocal();
+      let cambio = false;
+      for (const k in rem) { if (!k.startsWith("atlas-")) continue; const m = mezclar(loc[k], rem[k]); if (m !== loc[k]) { setRaw.call(localStorage, k, m); cambio = true; } }
+      const extra = {nombre: u.displayName || "", correo: u.email || "", ultima: serverTimestamp()};
+      if (!snap.exists()) extra.primera = serverTimestamp();
+      if (!sessionStorage.getItem("atlas-visita-" + u.uid)) extra.visitas = increment(1);
+      await subir(extra);
+      sessionStorage.setItem("atlas-visita-" + u.uid, "1");
+      if (cambio && !sessionStorage.getItem("atlas-recarga")) { sessionStorage.setItem("atlas-recarga", "1"); location.reload(); return; }
+      sessionStorage.removeItem("atlas-recarga");
+    } catch (err) { console.warn("Atlas: no se pudo sincronizar el avance", err); estadoNube = "No se pudo conectar con tu cuenta."; }
+  }
+  pintar(); panel();
+});
+pintar();
 </script>
 </body></html>
