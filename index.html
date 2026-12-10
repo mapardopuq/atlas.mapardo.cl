@@ -87,6 +87,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .rc-cuenta i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .rc-plano svg{width:100%;height:auto;max-height:210px}
 .perfil-ruta h3{font-size:1rem}
+#seguir{margin-top:26px}
+#seguir .grid{margin-top:10px}
+.seguir-top{border-color:var(--accent)!important}
 .perfil-bar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0 4px}
 .perfil-bar i{display:block;height:100%;background:var(--accent)}
 .perfil-form{display:grid;gap:14px;max-width:620px;margin-top:14px}
@@ -200,10 +203,10 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
 .es-btn{font-family:var(--mono);font-size:.8rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
 .es-btn:hover,.es-btn:focus-visible{border-color:var(--ink);outline:none}
 .brand{display:inline-flex;align-items:center;gap:8px}
-.rockero{--k:1;display:inline-block;flex:none;width:calc(46px*var(--k));height:calc(44px*var(--k));background:url(rockero.png) 0 0/calc(368px*var(--k)) calc(44px*var(--k)) no-repeat;image-rendering:pixelated;background-position-x:calc(-322px*var(--k))}
+.rockero{--k:1;display:inline-block;flex:none;width:calc(38px*var(--k));height:calc(33px*var(--k));background:url(rockero.png) 0 0/calc(304px*var(--k)) calc(33px*var(--k)) no-repeat;image-rendering:pixelated;background-position-x:calc(-266px*var(--k))}
 :root[data-theme="dark"] .rockero{filter:drop-shadow(calc(1px*var(--k)) 0 0 #8A8F98) drop-shadow(calc(-1px*var(--k)) 0 0 #8A8F98) drop-shadow(0 calc(1px*var(--k)) 0 #8A8F98) drop-shadow(0 calc(-1px*var(--k)) 0 #8A8F98)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rockero{filter:drop-shadow(calc(1px*var(--k)) 0 0 #8A8F98) drop-shadow(calc(-1px*var(--k)) 0 0 #8A8F98) drop-shadow(0 calc(1px*var(--k)) 0 #8A8F98) drop-shadow(0 calc(-1px*var(--k)) 0 #8A8F98)}}
-@keyframes rockero{from{background-position-x:0}to{background-position-x:calc(-368px*var(--k))}}
+@keyframes rockero{from{background-position-x:0}to{background-position-x:calc(-304px*var(--k))}}
 .bars .hb .t{height:14px}
 .bars .hb .t i{border-radius:0!important;background:repeating-linear-gradient(90deg,var(--accent) 0 9px,transparent 9px 12px)!important}
 @media (prefers-reduced-motion:no-preference){
@@ -235,6 +238,7 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
     <h1>Atlas sonoro</h1>
     <p class="lede">Mi bitácora para entender lo que escucho. No soy músico ni crítico: aquí ordeno lo que voy aprendiendo sobre la música que me gusta, de dónde viene cada género, quién lo inventó y qué escuchar después. Los artistas salen de lo que más escucho; mi historial de YouTube Music guarda desde 2023, pero esta historia viene de antes, como muestra <a href="#spotify">la era Spotify</a>. Si te sirve para recorrer tu propio camino, bienvenido.</p>
     <p style="margin:.4rem 0 0;font-size:.95rem;color:var(--muted)">Lo arma Miguel Ángel Pardo, desde Punta Arenas. <a href="#autor">Quién soy →</a></p>
+    <div id="seguir" hidden></div>
     <label class="eyebrow" for="q" style="display:block;margin-top:26px">¿Qué estás escuchando?</label>
     <input class="search" id="q" type="search" placeholder="Escribe un artista o un género: Ghost, grunge, Víctor Jara…" autocomplete="off">
     <div class="results" id="qres"></div>
@@ -7088,7 +7092,7 @@ function mezclar(loc, rem) { const a = parse(loc), b = parse(rem); if (!a || !b)
 function resumen(datos) {
   const r = {};
   for (const k in datos) {
-    if (k === "atlas-perfil") continue;
+    if (k === "atlas-perfil" || k === "atlas-ultima") continue;
     const o = parse(datos[k]); if (!o) continue;
     const marcas = Object.values(o).filter(v => v === true).length, notas = Object.values(o).filter(v => typeof v === "string" && v.trim()).length;
     if (marcas || notas) r[k.slice(6)] = {marcas, notas};
@@ -7165,6 +7169,18 @@ function avanceRutas() {
   try { const s = st("atlas-biblioteca"); add("Biblioteca", "#biblioteca", BIB.filter(b => s[b.id + ".hecho"]).length, BIB.length, "leídos o vistos"); } catch (e) {}
   try { for (const id in RUTAS) { const a = A.artistas.find(x => x.id === id); if (!a) continue; const ang = id === "angine-de-poitrine", s = st(ang ? "atlas-angine" : "atlas-entender-" + id); add("Entender a " + a.nombre, ang ? "#angine" : "#entender-" + id, RUTAS[id].dias.filter((_, i) => s["d" + i]).length, RUTAS[id].dias.length, "días"); } } catch (e) {}
   return L;
+}
+function seguir() {
+  const v = document.getElementById("seguir"); if (!v) return;
+  const ult = parse(localStorage.getItem("atlas-ultima")) || {};
+  const curso = avanceRutas().filter(r => r.hechos > 0 && r.hechos < r.total)
+    .sort((a, b) => (b.href === ult.href) - (a.href === ult.href) || b.hechos / b.total - a.hechos / a.total).slice(0, 3);
+  if (!curso.length) { v.hidden = true; v.innerHTML = ""; return; }
+  v.hidden = false;
+  v.innerHTML = `<div class="eyebrow">Sigue donde quedaste</div><div class="grid">${curso.map((r, i) => `<a class="card perfil-ruta${i === 0 && r.href === ult.href ? " seguir-top" : ""}" href="${r.href}"><h3>${h(r.nombre)}</h3><div class="perfil-bar" aria-hidden="true"><i style="width:${Math.round(r.hechos / r.total * 100)}%"></i></div><p class="mono" style="margin:0;font-size:.76rem;color:var(--muted)">${r.hechos} de ${r.total} ${h(r.unidad)}${i === 0 && r.href === ult.href ? " · lo último que abriste" : ""} · seguir →</p></a>`).join("")}</div>`;
+}
+function marcarUltima() {
+  try { const hs = location.hash.split("?")[0]; if (avanceRutas().some(r => r.href === hs)) localStorage.setItem("atlas-ultima", JSON.stringify({href: hs})); } catch (e) {}
 }
 function misNotas() {
   const st = k => parse(localStorage.getItem(k)) || {}, N = [], add = (de, href, t) => { if (t && String(t).trim()) N.push({de, href, t: String(t).trim()}); };
@@ -7245,7 +7261,7 @@ document.addEventListener("click", async e => {
     try { await deleteDoc(doc(db, "usuarios", user.uid)); await signOut(auth); } catch (err) { alert("No se pudo borrar. Prueba de nuevo."); }
   }
 });
-window.addEventListener("hashchange", () => { document.querySelectorAll(".cuenta-menu").forEach(d => d.open = false); ponerAvisos(); panel(); perfil(); });
+window.addEventListener("hashchange", () => { document.querySelectorAll(".cuenta-menu").forEach(d => d.open = false); ponerAvisos(); panel(); perfil(); marcarUltima(); seguir(); });
 
 onAuthStateChanged(auth, async u => {
   user = u; esAutor = false;
@@ -7264,8 +7280,8 @@ onAuthStateChanged(auth, async u => {
       sessionStorage.removeItem("atlas-recarga");
     } catch (err) { console.warn("Atlas: no se pudo sincronizar el avance", err); estadoNube = "No se pudo conectar con tu cuenta."; }
   }
-  pintar(); panel(); perfil();
+  pintar(); panel(); perfil(); seguir();
 });
-pintar(); perfil();
+pintar(); perfil(); marcarUltima(); seguir();
 </script>
 </body></html>
