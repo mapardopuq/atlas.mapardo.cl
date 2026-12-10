@@ -339,6 +339,44 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
       <p style="max-width:70ch">Lo que está en «Mi bitácora» es mío: mi historial, mi Recap y mi plan para 2027. Sirve de ejemplo, no de regla. Las rutas para aprender son para todos, y tu espacio está en <a href="#perfil">Mi perfil</a>: ahí se juntan tu avance y tus notas, y desde ahí puedes recomendarme algo que debería escuchar.</p>
     </section>
   </div>
+  <div class="view" id="v-privacidad" hidden>
+    <div class="eyebrow">Privacidad · actualizado el 10 de diciembre de 2026</div>
+    <h2>Qué pasa con tus datos</h2>
+    <p class="lede">El Atlas es un proyecto personal, sin publicidad y sin fines comerciales. Aquí te cuento, en simple, qué se guarda, quién lo ve y cómo borrarlo.</p>
+
+    <section class="block">
+      <h2>Si solo visitas</h2>
+      <p style="max-width:70ch">Puedes usar todo el Atlas sin entrar con tu cuenta. Tus marcas, notas y tu perfil quedan <b>solo en tu navegador</b>, en este aparato, y no me llegan a mí. Si borras los datos del navegador, se borran.</p>
+      <p style="max-width:70ch">No uso estadísticas de visitas, publicidad ni rastreadores. Igual, como en casi cualquier página, algunos servicios externos reciben datos técnicos de tu conexión (como tu dirección IP) cuando cargas el sitio: GitHub, que lo aloja; Google Fonts, por las letras, y Google Firebase, que carga el botón para entrar. Los enlaces a YouTube Music te llevan a YouTube, que tiene sus propias reglas.</p>
+    </section>
+
+    <section class="block">
+      <h2>Si entras con Google</h2>
+      <p style="max-width:70ch">Al entrar, tu avance se guarda en una base de datos de Google Firebase, alojada en Santiago de Chile, para que lo veas en el computador y en el teléfono. Se guarda:</p>
+      <ul style="max-width:70ch">
+        <li>Tu <b>nombre y correo</b> de Google.</li>
+        <li>Tu <b>avance</b> en las rutas, tus <b>notas</b> y lo que pongas en <b>Mi perfil</b> (apodo, favoritos, géneros y frase).</li>
+        <li>Cuándo entraste por primera y última vez, y cuántas veces has vuelto.</li>
+      </ul>
+      <p style="max-width:70ch">No recibo tu contraseña de Google ni nada más de tu cuenta: Google solo me confirma tu nombre y tu correo.</p>
+    </section>
+
+    <section class="block">
+      <h2>Quién lo ve</h2>
+      <p style="max-width:70ch">Solo dos personas: <b>tú</b> y <b>yo</b>, Miguel Ángel, como autor del Atlas. Yo lo veo en un panel privado, para saber quién usa el sitio y cómo le va. Ningún otro visitante puede ver tus datos, y no los vendo, no los comparto ni los uso para otra cosa.</p>
+      <p style="max-width:70ch">Si me mandas algo desde «Recomiéndame algo», guardo tu nombre, el tipo de recomendación y lo que escribiste. Solo yo lo leo.</p>
+    </section>
+
+    <section class="block">
+      <h2>Cómo borrarlo</h2>
+      <ul style="max-width:70ch">
+        <li><b>Tu avance en la nube:</b> entra, abre el menú con tu nombre (arriba a la derecha) y elige «Borrar mi avance de la nube». Se borra al momento, y lo que tienes en el navegador se mantiene.</li>
+        <li><b>Lo que queda en tu navegador:</b> borra los datos de este sitio desde la configuración de tu navegador.</li>
+        <li><b>Todo lo demás</b> (tu registro de ingreso o una recomendación que enviaste): pídemelo desde «Recomiéndame algo», con el tipo «Otra», y lo borro.</li>
+        <li>También puedes quitarle el acceso al Atlas desde tu cuenta de Google, en <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Conexiones con apps de terceros ↗</a>.</li>
+      </ul>
+    </section>
+  </div>
   <div class="view" id="v-panel" hidden></div>
   <div class="view" id="v-perfil" hidden></div>
   <div class="view" id="v-recap" hidden>
@@ -982,7 +1020,7 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
     <ul id="hab" style="max-width:68ch;padding-left:1.2em"></ul>
   </div>
 </main>
-<footer class="gut">Atlas sonoro · curaduría de <a href="#autor">Miguel Ángel Pardo</a>; investigación y redacción con apoyo de Claude. Empecé esta página en octubre de 2026 a partir de mi historial de YouTube Music y la sigo actualizando. Son notas de aprendizaje, no una enciclopedia: pueden tener errores, y las fechas de los géneros son aproximadas.</footer>
+<footer class="gut">Atlas sonoro · curaduría de <a href="#autor">Miguel Ángel Pardo</a>; investigación y redacción con apoyo de Claude. Empecé esta página en octubre de 2026 a partir de mi historial de YouTube Music y la sigo actualizando. Son notas de aprendizaje, no una enciclopedia: pueden tener errores, y las fechas de los géneros son aproximadas. · <a href="#privacidad">Privacidad</a></footer>
 
 <script>
 const G = {
@@ -7008,7 +7046,7 @@ function renderIngles(){
   box.addEventListener("change",e=>{const k=e.target.dataset.k;if(k){st[k]=e.target.checked;try{localStorage.setItem("atlas-ingles",JSON.stringify(st))}catch(_){}prog();}});
   prog();
 }
-const VIEWS = ["inicio","parati","mundo","linea","artistas","listas","historial","spotify","glosario","metal-evolution","escuela","series","rompan-todo","biblioteca","ingles","docta","apps","recap","panel","perfil","autor"];
+const VIEWS = ["inicio","parati","mundo","linea","artistas","listas","historial","spotify","glosario","metal-evolution","escuela","series","rompan-todo","biblioteca","ingles","docta","apps","recap","panel","perfil","autor","privacidad"];
 function route(){
   let h = (location.hash||"#inicio").slice(1); let view = h, arg = null;
   if (h.startsWith("genero-")) { view = "genero"; arg = h.slice(7); renderGenero(arg); }
@@ -7076,14 +7114,14 @@ Storage.prototype.setItem = function (k, v) {
 function pintar() {
   const c = document.getElementById("cuenta");
   if (c) c.innerHTML = user
-    ? `<details class="cuenta-menu"><summary aria-label="Tu cuenta">${h(apodo() || (user.displayName || user.email || "Mi cuenta").split(" ")[0])} ▾</summary><div class="cuenta-pop"><b>${h(user.displayName || "")}</b><span>Tu avance se guarda en tu cuenta y lo ves en todos tus aparatos.</span><a href="#perfil">Mi perfil</a><a href="#perfil" data-ir="recomienda">Recomiéndame algo</a>${esAutor ? `<a href="#panel">Panel: quién entró</a>` : ""}<button type="button" data-acc="salir">Salir</button><button type="button" data-acc="borrar">Borrar mi avance de la nube</button></div></details>`
+    ? `<details class="cuenta-menu"><summary aria-label="Tu cuenta">${h(apodo() || (user.displayName || user.email || "Mi cuenta").split(" ")[0])} ▾</summary><div class="cuenta-pop"><b>${h(user.displayName || "")}</b><span>Tu avance se guarda en tu cuenta y lo ves en todos tus aparatos.</span><a href="#perfil">Mi perfil</a><a href="#perfil" data-ir="recomienda">Recomiéndame algo</a>${esAutor ? `<a href="#panel">Panel: quién entró</a>` : ""}<button type="button" data-acc="salir">Salir</button><button type="button" data-acc="borrar">Borrar mi avance de la nube</button><a href="#privacidad">Privacidad</a></div></details>`
     : `<button type="button" class="cuenta-btn" data-acc="entrar">Entrar</button>`;
   ponerAvisos();
 }
 function ponerAvisos() {
   const html = user
     ? `<span aria-hidden="true">✓</span> Tu avance se guarda en tu cuenta (<b>${h(user.displayName || user.email)}</b>) y lo ves en todos tus aparatos. <a href="#perfil">Ver mi perfil</a>${estadoNube ? ` <b>${h(estadoNube)}</b>` : ""}`
-    : `<b>¿Quieres guardar tu avance?</b> Hoy tus marcas y notas quedan solo en este navegador. <button type="button" data-acc="entrar">Entra con Google</button> y se guardan en tu cuenta, para seguir en el computador o en el teléfono. Mira todo tu avance en <a href="#perfil">Mi perfil</a>.<small>Al entrar, el autor del Atlas ve tu nombre, tu correo y tu avance. Nada más. Puedes borrarlo cuando quieras.</small>`;
+    : `<b>¿Quieres guardar tu avance?</b> Hoy tus marcas y notas quedan solo en este navegador. <button type="button" data-acc="entrar">Entra con Google</button> y se guardan en tu cuenta, para seguir en el computador o en el teléfono. Mira todo tu avance en <a href="#perfil">Mi perfil</a>.<small>Al entrar, solo el autor del Atlas ve tu nombre, tu correo, tu avance, tus notas y tu perfil. Puedes borrarlo cuando quieras. <a href="#privacidad">Cómo se usan tus datos</a>.</small>`;
   for (const id of VISTAS_CON_AVANCE) {
     const v = document.getElementById(id); if (!v || !v.firstElementChild) continue;
     let a = v.querySelector(":scope > .sync-aviso, :scope .sync-aviso");
@@ -7145,7 +7183,7 @@ function perfil() {
   const campo = (k, t, ph, max) => `<label>${t}<input type="text" data-p="${k}" maxlength="${max}" placeholder="${ph}" value="${h(p[k] || "")}"></label>`;
   v.innerHTML = `<div class="eyebrow">Mi perfil</div><h2>${h(p.apodo || (user && user.displayName) || "Tu perfil")}</h2>
     <p class="lede">Tu avance, lo que te gusta y tus notas en un solo lugar. ${user ? "Todo se guarda en tu cuenta." : "Hoy vive solo en este navegador."}</p>
-    ${user ? "" : `<div class="sync-aviso"><b>Entra para no perderlo.</b> <button type="button" data-acc="entrar">Entra con Google</button> y tu perfil se guarda en tu cuenta, para verlo en el computador o en el teléfono.<small>Al entrar, el autor del Atlas ve tu nombre, tu correo y tu avance. Nada más. Puedes borrarlo cuando quieras.</small></div>`}
+    ${user ? "" : `<div class="sync-aviso"><b>Entra para no perderlo.</b> <button type="button" data-acc="entrar">Entra con Google</button> y tu perfil se guarda en tu cuenta, para verlo en el computador o en el teléfono.<small>Al entrar, solo el autor del Atlas ve tu nombre, tu correo, tu avance, tus notas y tu perfil. Puedes borrarlo cuando quieras. <a href="#privacidad">Cómo se usan tus datos</a>.</small></div>`}
     <div class="stats"><div class="stat mono"><b>${curso.length}</b><span>rutas en curso</span></div><div class="stat mono"><b>${listas.length}</b><span>rutas terminadas</span></div><div class="stat mono"><b>${notas.length}</b><span>notas escritas</span></div></div>
     <section class="block"><div class="eyebrow">Mi avance</div><h2>Dónde voy</h2>
       ${curso.length ? `<h3 class="group-h">En curso</h3><div class="grid">${curso.map(card).join("")}</div>` : `<p style="max-width:64ch">Todavía no empiezas ninguna ruta. Una buena puerta de entrada es la <a href="#escuela">Escuela de escucha</a>.</p>`}
