@@ -61,6 +61,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sync-aviso small{display:block;color:var(--muted);margin-top:6px;font-size:.8rem}
 .autor-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .rockero.autor-retrato{--k:3}
+.app-cab{display:flex;gap:14px;align-items:center;margin-bottom:6px}.app-cab h3{margin:2px 0 0}.app-ico{width:56px;height:56px;flex:none;border-radius:50%}
 .logo-galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}
 .logo-galeria figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .logo-galeria img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#F2F3F1}
@@ -646,7 +647,7 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
       <div class="eyebrow">Qué hace cada una</div>
       <h3>Las dos apps</h3>
       <div class="grid" style="margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))">
-        <div class="card"><div class="eyebrow">Reproductor · Android</div><h3>Música HD</h3>
+        <div class="card"><div class="app-cab"><svg class="app-ico" viewBox="4 4 100 100" aria-hidden="true"><circle cx="54" cy="54" r="50" fill="#15151C"/><path fill="#FF7A1A" d="M44,30 L76,24 L76,66 A9,8 0,1 1,70 59 L70,36 L50,40 L50,72 A9,8 0,1 1,44 65 Z"/><path fill="#FFB347" d="M28,84h5v-8h-5z M36,84h5v-13h-5z M44,84h5v-18h-5z"/></svg><div><div class="eyebrow">Reproductor · Android</div><h3>Música HD</h3></div></div>
           <ul class="plain">
             <li>Reproduce FLAC y MP3 desde la microSD, con sonido continuo por Bluetooth.</li>
             <li>Muestra las portadas de cada disco.</li>
@@ -655,7 +656,7 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
             <li>Ecualizador incluido.</li>
           </ul>
           <a class="play" href="https://github.com/mapardopuq/musica-hd/releases/latest" target="_blank" rel="noopener">Descargar</a></div>
-        <div class="card"><div class="eyebrow">Ecualizador · Android</div><h3>EQ ULT</h3>
+        <div class="card"><div class="app-cab"><svg class="app-ico" viewBox="4 4 100 100" aria-hidden="true"><circle cx="54" cy="54" r="50" fill="#15151C"/><path fill="#FF7A1A" d="M27,58h8v22h-8zM41,40h8v40h-8z"/><path fill="#FFB347" d="M55,50h8v30h-8zM69,32h8v48h-8z"/><path fill="#fff" d="M25,30h56v4h-56z"/></svg><div><div class="eyebrow">Ecualizador · Android</div><h3>EQ ULT</h3></div></div>
           <ul class="plain">
             <li>Ecualiza todo el celular: YouTube, series, redes y cualquier app.</li>
             <li>Corrige el sonido del audífono con las mediciones públicas de AutoEq.</li>
@@ -663,7 +664,7 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
             <li>Perfiles personales hechos con este mismo Atlas, para los géneros que más escucho.</li>
             <li>Protección para que el sonido no sature.</li>
           </ul>
-          <a class="play" href="https://github.com/mapardopuq/eq-ult/releases/latest" target="_blank" rel="noopener">Descargar</a></div>
+          <a class="play" href="https://github.com/mapardopuq/eq-ult/releases/latest" target="_blank" rel="noopener">Descargar</a> <a href="eq-ult/" style="margin-left:10px">Más sobre EQ ULT →</a></div>
       </div>
       <p style="max-width:70ch;color:var(--muted);margin-top:18px">Las dos son gratis y de código abierto. Funcionan en Android 9 o superior: descarga el archivo APK, ábrelo en el celular y acepta instalar apps de fuentes desconocidas.</p>
     </section>
