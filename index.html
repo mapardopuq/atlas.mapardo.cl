@@ -61,6 +61,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sync-aviso small{display:block;color:var(--muted);margin-top:6px;font-size:.8rem}
 .autor-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .rockero.autor-retrato{--k:3}
+.lang-btn{margin-left:auto;font-family:var(--mono);font-size:.78rem;background:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+.lang-btn+.cuenta{margin-left:0}
+@media (max-width:900px){.lang-btn{order:2}}
 .app-cab{display:flex;gap:14px;align-items:center;margin-bottom:6px}.app-cab h3{margin:2px 0 0}.app-ico{width:56px;height:56px;flex:none;border-radius:50%}
 .logo-galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}
 .logo-galeria figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -236,6 +240,7 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
   <nav class="menu" aria-label="Secciones">
     <a href="#inicio">Inicio</a><a href="#linea">Explorar</a><a href="#escuela">Aprender</a><a href="#listas">Escuchar</a><a href="#autor">Mi bitácora</a><a href="https://mapardo.cl/" id="home-link" hidden>← Portada</a>
   </nav>
+  <button class="lang-btn" id="lang-btn" type="button" lang="en" aria-label="Read this site in English">EN</button>
   <div class="cuenta" id="cuenta"></div>
 </div></header>
 
@@ -660,7 +665,7 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
           <ul class="plain">
             <li>Ecualiza todo el celular: YouTube, series, redes y cualquier app.</li>
             <li>Corrige el sonido del audífono con las mediciones públicas de AutoEq.</li>
-            <li>Ecualizador de 9 bandas con 12 perfiles.</li>
+            <li>Ecualizador de 9 bandas con 13 perfiles, en español o inglés.</li>
             <li>Perfiles personales hechos con este mismo Atlas, para los géneros que más escucho.</li>
             <li>Protección para que el sonido no sature.</li>
           </ul>
@@ -7182,6 +7187,43 @@ if (/github\.io$/.test(location.hostname)) document.getElementById("home-link").
 renderME(); renderIngles(); renderDocta(); renderLatina(); renderRompan(); renderBiblio(); renderEscuela(); renderHome(); renderTimeline(); renderArtistas(); renderListas(); renderHistorial(); renderSpotify(); renderParaTi(); renderMundo(); renderGlosario();
 window.addEventListener("hashchange", route); route();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderHistorial);
+</script>
+<script>
+/* Idioma: ES por defecto; EN traduce con en.json (si falta una frase, queda en español) */
+(function(){
+  const KEY="atlas-lang", btn=document.getElementById("lang-btn");
+  const q=new URLSearchParams(location.search).get("lang");
+  if(q==="en"||q==="es") localStorage.setItem(KEY,q);
+  const en=localStorage.getItem(KEY)==="en";
+  btn.textContent=en?"ES":"EN";
+  btn.setAttribute("lang",en?"es":"en");
+  btn.setAttribute("aria-label",en?"Ver el sitio en español":"Read this site in English");
+  btn.addEventListener("click",()=>{localStorage.setItem(KEY,en?"es":"en");const u=new URL(location.href);if(u.searchParams.has("lang")){u.searchParams.delete("lang");location.replace(u.href)}else location.reload()});
+  window.ATLAS_EN=en;
+  if(!en) return;
+  document.documentElement.lang="en";
+  const SEL="h1,h2,h3,h4,p,li,a,button,summary,label,figcaption,span,b,strong,em,small,div,td,th,option,dt,dd,blockquote,cite,footer";
+  let RE=[];
+  const look=t=>{if(D[t])return D[t];for(const [r,v] of RE){if(r.test(t))return t.replace(r,v)}return null};
+  const norm=x=>x.replace(/\s+/g," ").trim();
+  let D=null;
+  function tr(root){
+    if(!D||!root||root.nodeType!==1) return;
+    const els=[root,...root.querySelectorAll(SEL+",input,textarea,img")];
+    for(const el of els){
+      if(!el.isConnected||el.closest("script,style,svg,[data-no-tr]")) continue;
+      for(const at of ["placeholder","aria-label","title","alt"]){const v=el.getAttribute&&el.getAttribute(at);if(v&&D[norm(v)])el.setAttribute(at,D[norm(v)])}
+      if(!el.matches(SEL)) continue;
+      const k=norm(el.innerHTML),hit=k&&look(k); if(hit&&hit!==k){el.innerHTML=hit;continue}
+      for(const n of el.childNodes){ if(n.nodeType===3){const t=norm(n.nodeValue),hit=t&&look(t); if(hit){const lead=n.nodeValue.match(/^\s*/)[0],tail=n.nodeValue.match(/\s*$/)[0];n.nodeValue=lead+hit+tail}} }
+    }
+  }
+  let cola=new Set(),pend=false;
+  const mo=new MutationObserver(ms=>{for(const m of ms){for(const n of m.addedNodes){if(n.nodeType===1)cola.add(n);else if(n.parentElement)cola.add(n.parentElement)}}
+    if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;mo.disconnect();cola.forEach(tr);cola.clear();obs()})}});
+  const obs=()=>mo.observe(document.body,{childList:true,subtree:true});
+  fetch("en.json?v=4").then(r=>r.json()).then(j=>{D={};for(const k in j)if(k!=="__re")D[norm(k)]=j[k];RE=(j.__re||[]).map(([r,v])=>[new RegExp(r),v]);tr(document.body);obs()}).catch(()=>{});
+})();
 </script>
 <script type="module">
 // Cuenta del Atlas: entrar con Google, guardar el avance en la nube y panel del autor.
