@@ -13,6 +13,7 @@
 </head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Atlas sonoro: línea temporal de géneros, fichas de artistas y listas públicas de YouTube Music para ganar cultura musical.">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -58,6 +59,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sync-aviso{max-width:74ch;margin:16px 0;padding:12px 16px;border:1px dashed var(--accent);border-radius:10px;background:var(--soft);font-size:.93rem}
 .sync-aviso button{font-family:var(--mono);font-size:.78rem;background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:4px 10px;cursor:pointer;margin:0 2px}
 .sync-aviso small{display:block;color:var(--muted);margin-top:6px;font-size:.8rem}
+.autor-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.rockero.autor-retrato{--k:3}
+.autor-91{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .rc-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px;max-width:880px}
 @media (min-width:700px){.rc-grid{grid-template-columns:1fr 1fr}}
 .rc-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -196,25 +200,20 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
 .es-btn{font-family:var(--mono);font-size:.8rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
 .es-btn:hover,.es-btn:focus-visible{border-color:var(--ink);outline:none}
 .brand{display:inline-flex;align-items:center;gap:8px}
-.banger{width:40px;height:34px;flex:none;overflow:visible}
-.bang-head{transform-box:view-box;transform-origin:24px 36px}
-.bang-arm{transform-box:view-box;transform-origin:33px 37px}
-.bang-hair{transform-box:view-box;transform-origin:24px 12px}
+.rockero{--k:1;display:inline-block;flex:none;width:calc(46px*var(--k));height:calc(44px*var(--k));background:url(rockero.png) 0 0/calc(368px*var(--k)) calc(44px*var(--k)) no-repeat;image-rendering:pixelated;background-position-x:calc(-322px*var(--k))}
+:root[data-theme="dark"] .rockero{filter:drop-shadow(calc(1px*var(--k)) 0 0 #8A8F98) drop-shadow(calc(-1px*var(--k)) 0 0 #8A8F98) drop-shadow(0 calc(1px*var(--k)) 0 #8A8F98) drop-shadow(0 calc(-1px*var(--k)) 0 #8A8F98)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rockero{filter:drop-shadow(calc(1px*var(--k)) 0 0 #8A8F98) drop-shadow(calc(-1px*var(--k)) 0 0 #8A8F98) drop-shadow(0 calc(1px*var(--k)) 0 #8A8F98) drop-shadow(0 calc(-1px*var(--k)) 0 #8A8F98)}}
+@keyframes rockero{from{background-position-x:0}to{background-position-x:calc(-368px*var(--k))}}
 .bars .hb .t{height:14px}
 .bars .hb .t i{border-radius:0!important;background:repeating-linear-gradient(90deg,var(--accent) 0 9px,transparent 9px 12px)!important}
 @media (prefers-reduced-motion:no-preference){
-  .bang-head{animation:bang .62s cubic-bezier(.5,0,.3,1) infinite}
-  .bang-hair{animation:hair .62s cubic-bezier(.5,0,.3,1) .07s infinite}
-  .bang-arm{animation:arm .62s ease-in-out infinite}
-  .brand:hover .bang-head,.brand:hover .bang-hair,.brand:hover .bang-arm{animation-duration:.42s}
+  .rockero{animation:rockero .96s steps(8) infinite}
+  .brand:hover .rockero{animation-duration:.64s}
   .eqb{animation:segon .18s steps(1) both}
   .bars .hb .t i{animation:growx .9s steps(14,end) both}
   .bars .hb:nth-child(2) .t i{animation-delay:.05s}.bars .hb:nth-child(3) .t i{animation-delay:.1s}.bars .hb:nth-child(4) .t i{animation-delay:.15s}.bars .hb:nth-child(5) .t i{animation-delay:.2s}.bars .hb:nth-child(6) .t i{animation-delay:.25s}.bars .hb:nth-child(n+7) .t i{animation-delay:.3s}
   .mrect{animation:growy .8s cubic-bezier(.2,.8,.2,1) both}
 }
-@keyframes bang{0%,100%{transform:rotate(-6deg)}45%{transform:rotate(30deg)}}
-@keyframes hair{0%,100%{transform:rotate(10deg) scaleY(1.05)}45%{transform:rotate(-14deg) scaleY(.95)}}
-@keyframes arm{0%,100%{transform:rotate(0)}45%{transform:rotate(-10deg)}}
 @keyframes segon{from{opacity:0}to{opacity:1}}
 @keyframes growx{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
@@ -222,9 +221,9 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
 </style>
 
 <header class="top gut"><div class="in">
-  <a class="brand" href="#inicio"><svg class="banger" viewBox="0 0 56 48" aria-hidden="true"><g class="bang-arm"><path d="M33 37 L47 17" stroke="#E9B98F" stroke-width="3.6" stroke-linecap="round"/><circle cx="47.5" cy="15.5" r="3.8" fill="#E9B98F"/><rect x="43.6" y="3" width="2.3" height="10" rx="1.15" fill="#E9B98F"/><rect x="49.4" y="4" width="2.3" height="9" rx="1.15" fill="#E9B98F"/></g><path d="M9 48c0-8 6-13 15-13s15 5 15 13z" fill="#1F1F24" stroke="var(--ink)" stroke-width=".8"/><path d="M19 39.5l5 4.5 5-4.5" stroke="var(--accent)" stroke-width="1.8" fill="none" stroke-linecap="round"/><g class="bang-head"><g transform="translate(0 4.5)"><path class="bang-hair" d="M14.5 17c0-6.5 4.2-10.5 9.5-10.5s9.5 4 9.5 10.5v19h-2.4l-1-12h-.8v14.5h-2.4l-1-14.5-1.9-2-1.9 2-1 14.5h-2.4v-14.5h-.8l-1 12h-2.4z" fill="#2B211C" stroke="var(--ink)" stroke-width=".7" stroke-linejoin="round"/><ellipse cx="24" cy="19" rx="5.4" ry="6.4" fill="#E9B98F"/><path d="M18.4 15c1.6-4.4 9.6-4.4 11.2 0-2.4-1.6-4-2.2-5.6-2.2s-3.2.6-5.6 2.2z" fill="#2B211C"/><path d="M20.7 18.4q1.2 .9 2.4 0M24.9 18.4q1.2 .9 2.4 0" stroke="#2B211C" stroke-width="1" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="22.6" rx="1.5" ry="1.9" fill="#2B211C"/></g></g></svg>Atlas <span>sonoro</span></a>
+  <a class="brand" href="#inicio"><span class="rockero" role="img" aria-label="Rockero en pixel art haciendo headbanging"></span>Atlas <span>sonoro</span></a>
   <nav class="menu" aria-label="Secciones">
-    <a href="#inicio">Inicio</a><a href="#linea">Explorar</a><a href="#escuela">Aprender</a><a href="#listas">Escuchar</a><a href="#historial">Mi bitácora</a><a href="https://mapardo.cl/" id="home-link" hidden>← Portada</a>
+    <a href="#inicio">Inicio</a><a href="#linea">Explorar</a><a href="#escuela">Aprender</a><a href="#listas">Escuchar</a><a href="#autor">Mi bitácora</a><a href="https://mapardo.cl/" id="home-link" hidden>← Portada</a>
   </nav>
   <div class="cuenta" id="cuenta"></div>
 </div></header>
@@ -235,6 +234,7 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
     <div class="eyebrow">Un atlas personal · en construcción</div>
     <h1>Atlas sonoro</h1>
     <p class="lede">Mi bitácora para entender lo que escucho. No soy músico ni crítico: aquí ordeno lo que voy aprendiendo sobre la música que me gusta, de dónde viene cada género, quién lo inventó y qué escuchar después. Los artistas salen de lo que más escucho; mi historial de YouTube Music guarda desde 2023, pero esta historia viene de antes, como muestra <a href="#spotify">la era Spotify</a>. Si te sirve para recorrer tu propio camino, bienvenido.</p>
+    <p style="margin:.4rem 0 0;font-size:.95rem;color:var(--muted)">Lo arma Miguel Ángel Pardo, desde Punta Arenas. <a href="#autor">Quién soy →</a></p>
     <label class="eyebrow" for="q" style="display:block;margin-top:26px">¿Qué estás escuchando?</label>
     <input class="search" id="q" type="search" placeholder="Escribe un artista o un género: Ghost, grunge, Víctor Jara…" autocomplete="off">
     <div class="results" id="qres"></div>
@@ -294,6 +294,51 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
     <div id="pl-all"></div>
   </div>
 
+  <div class="view" id="v-autor" hidden>
+    <div class="autor-head">
+      <span class="rockero autor-retrato" aria-hidden="true"></span>
+      <div><div class="eyebrow">Quién arma el Atlas</div><h2 style="margin-top:4px">Hola, soy Miguel Ángel</h2><p style="margin:0;color:var(--muted)">Desde Punta Arenas, en el extremo sur de Chile.</p></div>
+    </div>
+    <p class="lede" style="margin-top:18px">Tengo una profesión, pero aquí prefiero presentarme como persona: alguien a quien la música acompaña desde siempre y que quiere entenderla mejor. Si te interesa mi perfil profesional, está en <a href="https://mapardo.cl/" target="_blank" rel="noopener">mapardo.cl ↗</a>.</p>
+
+    <section class="block">
+      <div class="eyebrow">De dónde vengo</div>
+      <h2>Pink Floyd y la ola del 91</h2>
+      <p style="max-width:70ch">Mi relación con esta música empezó con <a href="#artista-pink-floyd">Pink Floyd</a> y siguió en los noventa, sobre todo con 1991, un año en que salieron discos que cambiaron el rock y que todavía escucho:</p>
+      <div class="autor-91">
+        <a class="chip" href="#artista-nirvana">Nirvana · «Nevermind»</a>
+        <a class="chip" href="#artista-metallica">Metallica · el «Black Album»</a>
+        <a class="chip" href="#artista-pearl-jam">Pearl Jam · «Ten»</a>
+        <a class="chip" href="#artista-guns-n-roses">Guns N' Roses · «Use Your Illusion»</a>
+        <span class="chip">Red Hot Chili Peppers · «Blood Sugar Sex Magik»</span>
+      </div>
+      <p style="max-width:70ch;margin-top:14px">De todo eso, lo más hondo son <a href="#artista-nirvana">Nirvana</a> y <a href="#artista-guns-n-roses">Guns N' Roses</a>. No son solo discos que me gustan: son parte de quién soy. Mucho de lo que hay en este Atlas, del grunge al hard rock y al metal, sale de ese hilo.</p>
+      <div class="card" style="background:var(--soft);border:0;max-width:74ch;margin-top:16px"><div class="eyebrow">Un recuerdo</div><p style="color:var(--ink);margin:.4rem 0 0">Recuerdo ir caminando por una calle con audífonos y un personal estéreo, escuchando «The Wall». En «Goodbye Blue Sky» empiezan a cantar unos pajaritos, y pensé que estaban en la calle. Me saqué los audífonos para ver si eran de verdad, y ahí me di cuenta de que sonaban en los audífonos. Fue una de las primeras veces que escuché sonido estéreo de verdad, y me impactó. Creo que de ahí viene esto de querer entender lo que oigo.</p><a class="play" href="https://music.youtube.com/search?q=Pink+Floyd+Goodbye+Blue+Sky" target="_blank" rel="noopener">▶ Escuchar «Goodbye Blue Sky», con audífonos ↗</a></div>
+      <p style="max-width:70ch;margin-top:14px">No toco ningún instrumento. Alguna vez toqué saxofón, pero nunca lo desarrollé. Soy oyente, y este Atlas es mi forma de aprender a escuchar.</p>
+    </section>
+
+    <section class="block">
+      <div class="eyebrow">Por qué existe</div>
+      <h2>De juntar música a entenderla</h2>
+      <p style="max-width:70ch">El Atlas empezó como una forma de ordenar la música que escucho. Pero lo que de verdad buscaba era aprender: saber un poco más de música y entender, de oído, por qué me gusta lo que me gusta. Por eso todo aquí parte de dos preguntas: <b>qué me gusta</b> y <b>qué quiero saber</b>.</p>
+      <p style="max-width:70ch">Nació en octubre de 2026 a partir de mi historial de YouTube Music. La investigación y la redacción las hago con apoyo de Claude; la curaduría y las decisiones son mías.</p>
+    </section>
+
+    <section class="block">
+      <div class="eyebrow">Cómo escucho</div>
+      <h2>Estudio el metal, vivo la canción</h2>
+      <p style="max-width:70ch">El Atlas está lleno de metal porque es lo que más me gusta explorar y ordenar. Pero mi <a href="#recap">Recap 2026</a> mostró otra cosa: lo que más repetí este año fue canción latina y chilena, como Gepe, Carla Morrison o Soda Stereo.</p>
+      <p style="max-width:70ch">2026 fue un año emocionalmente complejo para mí, y se nota en lo que escuché: canciones que acompañan más que canciones que se estudian. No lo cuento para explicarlo todo, sino porque es parte de lo mismo que busca el Atlas: la música también sirve para entender lo que uno vive.</p>
+      <p style="max-width:70ch">Camino mucho, casi siempre con audífonos, y caminar me ordena. Este año también aprendí a ir más lento y a hacer una pausa antes de reaccionar: parar, escuchar y después elegir. Creo que eso mismo es escuchar música con atención.</p>
+      <blockquote class="card" style="background:var(--soft);border:0;max-width:74ch;margin:16px 0 0;font-size:1.15rem;color:var(--ink)">«El pasado funciona como mapa, no como jaula.»<div style="font-size:.85rem;color:var(--muted);margin-top:6px">Una frase que me acompaña este año, y que explica por qué esto se llama Atlas.</div></blockquote>
+    </section>
+
+    <section class="block">
+      <div class="eyebrow">Si estás de visita</div>
+      <h2>Mi bitácora es un ejemplo; la tuya es Mi perfil</h2>
+      <p style="max-width:70ch">Lo que está en «Mi bitácora» es mío: mi historial, mi Recap y mi plan para 2027. Sirve de ejemplo, no de regla. Las rutas para aprender son para todos, y tu espacio está en <a href="#perfil">Mi perfil</a>: ahí se juntan tu avance y tus notas, y desde ahí puedes recomendarme algo que debería escuchar.</p>
+    </section>
+  </div>
   <div class="view" id="v-panel" hidden></div>
   <div class="view" id="v-perfil" hidden></div>
   <div class="view" id="v-recap" hidden>
@@ -721,7 +766,7 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
         <li><b>Mira el programa antes</b> y escucha una vez la obra principal. Reconocer un tema en vivo cambia todo.</li>
         <li><b>Fíjate en la disposición</b>: dónde están las cuerdas, dónde los vientos. El mapa de esta página sirve para ubicarlos.</li>
         <li><b>Mira, no solo escuches.</b> Ver quién toca ayuda a separar los sonidos: el arco que sube y baja, el músico que levanta la trompeta.</li>
-        <li><b>Anota una cosa al salir</b>: qué obra, qué instrumento y qué te pasó. Esa nota puede ir a <a href="#historial">Mi bitácora</a>.</li>
+        <li><b>Anota una cosa al salir</b>: qué obra, qué instrumento y qué te pasó. Esa nota puede ir a <a href="#autor">Mi bitácora</a>.</li>
       </ul>
     </section>
 
@@ -937,7 +982,7 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
     <ul id="hab" style="max-width:68ch;padding-left:1.2em"></ul>
   </div>
 </main>
-<footer class="gut">Atlas sonoro · curaduría de Miguel Ángel Pardo; investigación y redacción con apoyo de Claude. Empecé esta página en octubre de 2026 a partir de mi historial de YouTube Music y la sigo actualizando. Son notas de aprendizaje, no una enciclopedia: pueden tener errores, y las fechas de los géneros son aproximadas.</footer>
+<footer class="gut">Atlas sonoro · curaduría de <a href="#autor">Miguel Ángel Pardo</a>; investigación y redacción con apoyo de Claude. Empecé esta página en octubre de 2026 a partir de mi historial de YouTube Music y la sigo actualizando. Son notas de aprendizaje, no una enciclopedia: pueden tener errores, y las fechas de los géneros son aproximadas.</footer>
 
 <script>
 const G = {
@@ -6872,7 +6917,7 @@ const SECCIONES=[
  {t:"Explorar",tabs:[["linea","Línea temporal",["linea","genero"]],["mundo","Mundo",["mundo"]],["artistas","Artistas",["artistas","artista"]],["glosario","Glosario",["glosario"]]]},
  {t:"Aprender",tabs:[["escuela","Escuela de escucha",["escuela"]],["entender","Entender a…",["entender-hub","entender"]],["series","Series",["series","metal-evolution","rompan-todo"]],["docta","Música docta",["docta"]],["ingles","Inglés cantando",["ingles"]],["biblioteca","Biblioteca",["biblioteca"]]]},
  {t:"Escuchar",tabs:[["listas","Listas",["listas"]]]},
- {t:"Mi bitácora",tabs:[["historial","Mi historial",["historial"]],["recap","Recap 2026",["recap"]],["spotify","La era Spotify",["spotify"]],["parati","Mi plan 2027",["parati"]],["apps","Mis apps",["apps"]]]}
+ {t:"Mi bitácora",tabs:[["autor","Quién soy",["autor"]],["historial","Mi historial",["historial"]],["recap","Recap 2026",["recap"]],["spotify","La era Spotify",["spotify"]],["parati","Mi plan 2027",["parati"]],["apps","Mis apps",["apps"]]]}
 ];
 function marcarSeccion(view){
   const sec=SECCIONES.find(x=>x.tabs.some(t=>t[2].includes(view)));
@@ -6963,7 +7008,7 @@ function renderIngles(){
   box.addEventListener("change",e=>{const k=e.target.dataset.k;if(k){st[k]=e.target.checked;try{localStorage.setItem("atlas-ingles",JSON.stringify(st))}catch(_){}prog();}});
   prog();
 }
-const VIEWS = ["inicio","parati","mundo","linea","artistas","listas","historial","spotify","glosario","metal-evolution","escuela","series","rompan-todo","biblioteca","ingles","docta","apps","recap","panel","perfil"];
+const VIEWS = ["inicio","parati","mundo","linea","artistas","listas","historial","spotify","glosario","metal-evolution","escuela","series","rompan-todo","biblioteca","ingles","docta","apps","recap","panel","perfil","autor"];
 function route(){
   let h = (location.hash||"#inicio").slice(1); let view = h, arg = null;
   if (h.startsWith("genero-")) { view = "genero"; arg = h.slice(7); renderGenero(arg); }
