@@ -666,6 +666,7 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
             <li>Ecualiza todo el celular: YouTube, series, redes y cualquier app.</li>
             <li>Corrige el sonido del audífono con las mediciones públicas de AutoEq.</li>
             <li>Ecualizador de 9 bandas con 13 perfiles, en español o inglés.</li>
+            <li>Cada audífono recuerda sus ajustes y se pone solo al conectarlo.</li>
             <li>Perfiles personales hechos con este mismo Atlas, para los géneros que más escucho.</li>
             <li>Protección para que el sonido no sature.</li>
           </ul>
@@ -7222,7 +7223,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderHist
   const mo=new MutationObserver(ms=>{for(const m of ms){for(const n of m.addedNodes){if(n.nodeType===1)cola.add(n);else if(n.parentElement)cola.add(n.parentElement)}}
     if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;mo.disconnect();cola.forEach(tr);cola.clear();obs()})}});
   const obs=()=>mo.observe(document.body,{childList:true,subtree:true});
-  fetch("en.json?v=4").then(r=>r.json()).then(j=>{D={};for(const k in j)if(k!=="__re")D[norm(k)]=j[k];RE=(j.__re||[]).map(([r,v])=>[new RegExp(r),v]);tr(document.body);obs()}).catch(()=>{});
+  fetch("en.json?v=5").then(r=>r.json()).then(j=>{D={};for(const k in j)if(k!=="__re")D[norm(k)]=j[k];RE=(j.__re||[]).map(([r,v])=>[new RegExp(r),v]);tr(document.body);obs()}).catch(()=>{});
 })();
 </script>
 <script type="module">
