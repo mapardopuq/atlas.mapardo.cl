@@ -7243,7 +7243,9 @@ const h = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;"
 const setRaw = Storage.prototype.setItem;
 let user = null, esAutor = false, timer = null, estadoNube = "", irA = "";
 
-const leerLocal = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("atlas-")) o[k] = localStorage.getItem(k); } return o; };
+// El idioma es de cada navegador: no se sube ni se baja de la cuenta.
+const sincroniza = k => String(k).startsWith("atlas-") && k !== "atlas-lang";
+const leerLocal = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && sincroniza(k)) o[k] = localStorage.getItem(k); } return o; };
 const parse = s => { try { const v = JSON.parse(s); return v && typeof v === "object" && !Array.isArray(v) ? v : null; } catch (e) { return null; } };
 // Lo guardado en la nube manda; lo que solo existe en este navegador se conserva.
 function mezclar(loc, rem) { const a = parse(loc), b = parse(rem); if (!a || !b) return rem ?? loc; return JSON.stringify({...a, ...b}); }
@@ -7267,7 +7269,7 @@ async function subir(extra = {}) {
 // Cada vez que el Atlas guarda un avance en este navegador, también se sube a la cuenta.
 Storage.prototype.setItem = function (k, v) {
   setRaw.call(this, k, v);
-  if (this === localStorage && user && String(k).startsWith("atlas-")) {
+  if (this === localStorage && user && sincroniza(k)) {
     clearTimeout(timer);
     timer = setTimeout(() => subir().then(() => { estadoNube = ""; }).catch(() => { estadoNube = "No se pudo guardar en tu cuenta. Revisa tu conexión."; pintar(); }), 1200);
   }
@@ -7429,7 +7431,7 @@ onAuthStateChanged(auth, async u => {
     try {
       const snap = await getDoc(doc(db, "usuarios", u.uid)), rem = (snap.exists() && snap.data().datos) || {}, loc = leerLocal();
       let cambio = false;
-      for (const k in rem) { if (!k.startsWith("atlas-")) continue; const m = mezclar(loc[k], rem[k]); if (m !== loc[k]) { setRaw.call(localStorage, k, m); cambio = true; } }
+      for (const k in rem) { if (!sincroniza(k)) continue; const m = mezclar(loc[k], rem[k]); if (m !== loc[k]) { setRaw.call(localStorage, k, m); cambio = true; } }
       const extra = {nombre: u.displayName || "", correo: u.email || "", ultima: serverTimestamp()};
       if (!snap.exists()) extra.primera = serverTimestamp();
       if (!sessionStorage.getItem("atlas-visita-" + u.uid)) extra.visitas = increment(1);
