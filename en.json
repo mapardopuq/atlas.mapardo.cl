@@ -205,16 +205,6 @@
 "Privacidad": "Privacy",
 "Atlas sonoro · curaduría de <a href=\"#autor\">Miguel Ángel Pardo</a>; investigación y redacción con apoyo de Claude. Empecé esta página en octubre de 2026 a partir de mi historial de YouTube Music y la sigo actualizando. Son notas de aprendizaje, no una enciclopedia: pueden tener errores, y las fechas de los géneros son aproximadas. · <a href=\"#privacidad\">Privacidad</a>": "Atlas sonoro · curated by <a href=\"#autor\">Miguel Ángel Pardo</a>, with help from Claude on the research and writing. I started this page in October 2026 using my YouTube Music history, and I'm still updating it. These are learning notes, not an encyclopedia. They may contain mistakes, and the dates for genres are approximate. · <a href=\"#privacidad\">Privacy</a>",
 "Entrar": "Sign in",
-"__re": [
-[
-"^(\\d+) de (\\d+) días hechos$",
-"$1 of $2 days done"
-],
-[
-"^(\\d+)% · (\\d+) de (\\d+) sesiones completadas$",
-"$1% · $2 of $3 sessions completed"
-]
-],
 "Mi ruta · diciembre 2026 → abril 2027": "My path · December 2026 → April 2027",
 "Diez rutas para escuchar lo que todavía no está en tu mapa, una cada dos semanas, más una ruta transversal para entrenar el oído. No es un curso para saber más datos: es una práctica para oír más cosas en la música.": "Ten paths for listening to music that isn't on your map yet, one every two weeks, plus a path that runs through all ten to train your ear. This isn't a course for learning more facts. It's a way to practice hearing more in the music.",
 "<b>¿Quieres guardar tu avance?</b> Hoy tus marcas y notas quedan solo en este navegador. <button type=\"button\" data-acc=\"entrar\">Entra con Google</button> y se guardan en tu cuenta, para seguir en el computador o en el teléfono. Mira todo tu avance en <a href=\"#perfil\">Mi perfil</a>.<small>Al entrar, solo el autor del Atlas ve tu nombre, tu correo, tu avance, tus notas y tu perfil. Puedes borrarlo cuando quieras. <a href=\"#privacidad\">Cómo se usan tus datos</a>.</small>": "<b>Want to save your progress?</b> Right now, your checkmarks and notes are only saved in this browser. <button type=\"button\" data-acc=\"entrar\">Sign in with Google</button> to save them to your account so you can pick up where you left off on your computer or phone. See all your progress in <a href=\"#perfil\">My profile</a>.<small>When you sign in, only the author of the Atlas can see your name, email address, progress, notes, and profile. You can delete your data whenever you want. <a href=\"#privacidad\">How your data is used</a>.</small>",
@@ -3453,5 +3443,80 @@
 "La samba susurrada con armonías de jazz que conquistó el mundo desde Ipanema.": "Whispered samba with jazz harmonies that conquered the world from Ipanema.",
 "▶ Canción puerta: Garota de Ipanema · Stan Getz, João Gilberto y Astrud Gilberto": "▶ Start with: Garota de Ipanema · Stan Getz, João Gilberto and Astrud Gilberto",
 "Ecualizador de 9 bandas con 13 perfiles, en español o inglés.": "9-band equalizer with 13 presets, in English or Spanish.",
-"Cada audífono recuerda sus ajustes y se pone solo al conectarlo.": "Each pair of headphones remembers its settings, applied automatically when it connects."
+"Cada audífono recuerda sus ajustes y se pone solo al conectarlo.": "Each pair of headphones remembers its settings, applied automatically when it connects.",
+"Ruta nueva · diciembre 2026 · siete semanas": "New path · December 2026 · seven weeks",
+"Metal en español": "Metal in Spanish",
+"De la calle al extremo": "From the street to the extreme",
+"Siete semanas, siete listas": "Seven weeks, seven playlists",
+"Puentes con mis bandas": "Bridges to my bands",
+"El Atlas tiene metal de todo el mundo, pero del que se canta en mi idioma sé poco. Esta ruta lo ordena por épocas, desde los pioneros de los 80 hasta el extremo, y termina con los 25 discos que Rolling Stone eligió como los grandes del metal iberoamericano.": "The Atlas has metal from all over the world, but I know little about the metal sung in my own language. This path sorts it by era, from the 80s pioneers to the extreme, and ends with the 25 albums Rolling Stone chose as the greats of Ibero-American metal.",
+"La ruta parte en España y Argentina a comienzos de los 80, con bandas que tomaron el heavy inglés y lo cantaron en castellano. Sigue con el power de coros, se desvía al rock urbano, acelera con el thrash, vuelve a casa con el metal chileno y llega al extremo. La última semana junta todo en 25 discos.": "The path starts in Spain and Argentina in the early 80s, with bands that took English heavy metal and sang it in Spanish. It moves on to choir-driven power metal, detours into street rock, speeds up with thrash, comes home with Chilean metal and reaches the extreme. The last week brings it all together in 25 albums.",
+"Los años 80, cuando el metal aprendió a cantar en castellano: Barón Rojo, Obús, Ángeles del Infierno, V8, Riff, Kraken y Arkángel.": "The 80s, when metal learned to sing in Spanish: Barón Rojo, Obús, Ángeles del Infierno, V8, Riff, Kraken and Arkángel.",
+"Coros, caballeros y epopeyas: Rata Blanca, Mägo de Oz, Tierra Santa, Avalanch, Saratoga, WarCry y Almafuerte.": "Choruses, knights and epics: Rata Blanca, Mägo de Oz, Tierra Santa, Avalanch, Saratoga, WarCry and Almafuerte.",
+"El primo del metal, pegado a la calle: Extremoduro, Rosendo, Leño, Platero y Tú, Los Suaves, Barricada, Marea, La Renga y Divididos.": "Metal's cousin, close to the street: Extremoduro, Rosendo, Leño, Platero y Tú, Los Suaves, Barricada, Marea, La Renga and Divididos.",
+"Velocidad y raíz latina: Hermética, Transmetal, Malón, A.N.I.M.A.L., Brujería, Resorte, Carajo y De la Tierra.": "Speed and Latin roots: Hermética, Transmetal, Malón, A.N.I.M.A.L., Brujería, Resorte, Carajo and De la Tierra.",
+"Metal chileno de los 80 a hoy: Criminal, Pentagram, Panzer, Necrosis, Weichafe, Mar de Grises, Hielo Negro y Dorso.": "Chilean metal from the 80s to today: Criminal, Pentagram, Panzer, Necrosis, Weichafe, Mar de Grises, Hielo Negro and Dorso.",
+"Death, thrash y grind de Iberoamérica: Sepultura, Sarcófago, Criminal, Masacre, Brujería, Nervosa y Angelus Apatrida. Varias bandas cantan en inglés o portugués.": "Death, thrash and grind from Ibero-America: Sepultura, Sarcófago, Criminal, Masacre, Brujería, Nervosa and Angelus Apatrida. Several bands sing in English or Portuguese.",
+"Una canción por cada uno de los 25 grandes discos del metal iberoamericano que eligió Rolling Stone en 2024, del 25 al 1.": "One song from each of the 25 great Ibero-American metal albums picked by Rolling Stone in 2024, from 25 down to 1.",
+"canciones, de Barón Rojo a Sepultura": "songs, from Barón Rojo to Sepultura",
+"<b>Escúchala una vez fuerte.</b> El metal se entiende con el cuerpo antes que con la cabeza.": "<b>Play it once, loud.</b> You understand metal with your body before your head.",
+"<b>Sigue solo la guitarra.</b> ¿El riff se repite? ¿Es rápido o pesado?": "<b>Follow only the guitar.</b> Does the riff repeat? Is it fast or heavy?",
+"<b>Sigue solo la batería.</b> ¿Corre, camina o se detiene de golpe?": "<b>Follow only the drums.</b> Do they run, walk or stop dead?",
+"<b>Anota una línea:</b> a qué banda que ya conoces se parece. Así cada lista se conecta con lo que ya escuchas.": "<b>Write one line:</b> which band you already know it sounds like. That way each playlist connects to what you already listen to.",
+"Heavy": "Heavy",
+"Power": "Power",
+"Rock urbano": "Street rock (rock urbano)",
+"Thrash": "Thrash",
+"Groove": "Groove",
+"Death y grind": "Death and grind",
+"El metal clásico: riffs fuertes, voz aguda y solos de guitarra. Barón Rojo y Rata Blanca.": "Classic metal: strong riffs, high vocals and guitar solos. Barón Rojo and Rata Blanca.",
+"Heavy más rápido y melódico, con coros grandes y temas de fantasía. Mägo de Oz y Avalanch.": "Faster, more melodic heavy metal, with big choruses and fantasy themes. Mägo de Oz and Avalanch.",
+"Rock duro español con letras de barrio y de calle. Extremoduro, Barricada, Rosendo.": "Spanish hard rock with lyrics about the neighborhood and the street. Extremoduro, Barricada, Rosendo.",
+"Metal muy rápido y agresivo, nacido con Metallica y Megadeth. Hermética y Transmetal.": "Very fast, aggressive metal, born with Metallica and Megadeth. Hermética and Transmetal.",
+"Metal más lento y pesado, que se mueve como un balanceo. A.N.I.M.A.L. y Carajo.": "Slower, heavier metal that moves like a sway. A.N.I.M.A.L. and Carajo.",
+"Lo extremo: voz gutural, guitarras muy graves y baterías a toda velocidad. Sepultura, Masacre, Brujería.": "The extreme end: growled vocals, very low guitars and drums at full speed. Sepultura, Masacre, Brujería.",
+"Metal en español 1 · Los pioneros ↗": "Metal in Spanish 1 · The pioneers ↗",
+"Metal en español 2 · Heavy y power ↗": "Metal in Spanish 2 · Heavy and power ↗",
+"Metal en español 3 · Rock duro y urbano ↗": "Metal in Spanish 3 · Hard rock and street rock ↗",
+"Metal en español 4 · Thrash y groove ↗": "Metal in Spanish 4 · Thrash and groove ↗",
+"Metal en español 5 · Chile pesado ↗": "Metal in Spanish 5 · Heavy Chile ↗",
+"Metal en español 6 · El extremo ↗": "Metal in Spanish 6 · The extreme ↗",
+"Metal en español 7 · Los 25 de Rolling Stone ↗": "Metal in Spanish 7 · Rolling Stone's 25 ↗",
+"<b>Para el oído:</b> el sonido es crudo y la voz va muy arriba, gritando sobre dos guitarras. Fíjate en que todavía suena a rock duro: riffs simples, solos largos y letras de rebeldía. Es la misma escuela de Iron Maiden y Judas Priest, pero con acento.": "<b>Listen for this:</b> the sound is raw and the voice sits very high, shouting over two guitars. Notice it still sounds like hard rock: simple riffs, long solos and rebellious lyrics. Same school as Iron Maiden and Judas Priest, but with an accent.",
+"<b>Para el oído:</b> aquí manda la melodía: coros para cantar en estadio y solos de guitarra que se pueden tararear. En Mägo de Oz busca el violín y la flauta, que vienen del folclor celta. Si te gustan Iron Maiden y Ghost, esta es tu puerta de entrada.": "<b>Listen for this:</b> melody rules here: stadium choruses and guitar solos you can hum. In Mägo de Oz, look for the violin and the flute, which come from Celtic folk. If you like Iron Maiden and Ghost, this is your way in.",
+"<b>Para el oído:</b> menos velocidad y más letra. Escucha cómo Robe, de Extremoduro, canta casi hablando, con frases que parecen poesía de bar. La guitarra es más bluesera que metalera: menos notas, más peso en cada una.": "<b>Listen for this:</b> less speed, more lyrics. Hear how Robe, from Extremoduro, sings almost like talking, with lines that sound like bar poetry. The guitar is more blues than metal: fewer notes, more weight on each one.",
+"<b>Para el oído:</b> primero la velocidad: el riff va muy rápido y la batería corre detrás, como en Metallica y Megadeth. Después, en los 90, el groove: más lento y pesado, para mover la cabeza. Busca en A.N.I.M.A.L. y De la Tierra la percusión latina escondida bajo la distorsión.": "<b>Listen for this:</b> first the speed: the riff is very fast and the drums chase it, like in Metallica and Megadeth. Then, in the 90s, the groove: slower and heavier, made for headbanging. In A.N.I.M.A.L. and De la Tierra, look for the Latin percussion hidden under the distortion.",
+"<b>Para el oído:</b> Chile tiene una escena pesada desde los 80, aunque muchas bandas cantan en inglés. Compara a Pentagram, crudo y oscuro, con Mar de Grises, lento y triste. Es la lista más corta y la menos conocida: escúchala con calma.": "<b>Listen for this:</b> Chile has had a heavy scene since the 80s, though many bands sing in English. Compare Pentagram, raw and dark, with Mar de Grises, slow and sad. It's the shortest and least known playlist: take your time with it.",
+"<b>Para el oído:</b> la voz ya no canta: gruñe o grita. No intentes entender la letra; sigue la batería, que alterna partes muy rápidas con partes lentas y pesadísimas. Sepultura, en Roots, mezcla eso con percusión indígena de Brasil, como Gojira hace con la naturaleza.": "<b>Listen for this:</b> the voice no longer sings: it growls or screams. Don't try to follow the lyrics; follow the drums, which switch between very fast parts and slow, crushing ones. On Roots, Sepultura mixes that with Indigenous Brazilian percussion, the way Gojira does with nature.",
+"<b>Para el oído:</b> es un resumen de todo lo anterior, ordenado de menos a más. Úsala como examen: ¿reconoces de qué semana viene cada canción? Si aciertas, ya entiendes el mapa.": "<b>Listen for this:</b> it sums up everything before, ordered from least to most. Use it as a test: can you tell which week each song comes from? If you can, you already understand the map.",
+"<b>Iron Maiden y Ghost</b> llevan directo a Rata Blanca y Mägo de Oz: melodía, coros y un aire teatral.": "<b>Iron Maiden and Ghost</b> lead straight to Rata Blanca and Mägo de Oz: melody, choruses and a theatrical air.",
+"<b>Metallica y Megadeth</b> son la escuela de Hermética y Transmetal, que hicieron thrash con letras sobre su propia realidad.": "<b>Metallica and Megadeth</b> are the school of Hermética and Transmetal, who played thrash with lyrics about their own reality.",
+"<b>Gojira</b> y Sepultura comparten la idea de mezclar peso con raíz: la naturaleza en uno, los ritmos indígenas en el otro.": "<b>Gojira</b> and Sepultura share the idea of mixing weight with roots: nature in one, Indigenous rhythms in the other.",
+"<b>Soda Stereo y Cerati</b>, que tanto escucho, conviven en la misma Argentina que V8 y Hermética: dos caminos del rock en castellano.": "<b>Soda Stereo and Cerati</b>, whom I listen to so much, share the same Argentina as V8 and Hermética: two paths of rock in Spanish.",
+"Rolling Stone en Español, <a href=\"https://es.rollingstone.com/25-grandes-discos-del-metal-iberoamericano\" target=\"_blank\" rel=\"noopener\">«25 grandes discos del metal iberoamericano»</a> (2024). La guía de esta ruta y de su última semana.": "Rolling Stone en Español, <a href=\"https://es.rollingstone.com/25-grandes-discos-del-metal-iberoamericano\" target=\"_blank\" rel=\"noopener\">«25 grandes discos del metal iberoamericano»</a> (2024). The guide for this path and its last week.",
+"Fernando García Poblet, <i>Espíritus rebeldes</i>. Historia del heavy metal en España, escrita por un historiador de la música.": "Fernando García Poblet, <i>Espíritus rebeldes</i>. A history of heavy metal in Spain, written by a music historian.",
+"Fundación Autor, <i>Diccionario de heavy metal latino</i> (2006). Fichas de bandas de España y Latinoamérica, para buscar nombres sueltos.": "Fundación Autor, <i>Diccionario de heavy metal latino</i> (2006). Band entries from Spain and Latin America, handy for looking up single names.",
+"Ojo: <a href=\"#rompan-todo\">Rompan todo</a> casi no habla de metal; para esto no sirve como guía.": "Heads up: <a href=\"#rompan-todo\">Rompan todo</a> barely covers metal, so it doesn't work as a guide here.",
+"Metal en español 1 · Los pioneros": "Metal in Spanish 1 · The pioneers",
+"Metal en español 2 · Heavy y power": "Metal in Spanish 2 · Heavy and power",
+"Metal en español 3 · Rock duro y urbano": "Metal in Spanish 3 · Hard rock and street rock",
+"Metal en español 4 · Thrash y groove": "Metal in Spanish 4 · Thrash and groove",
+"Metal en español 5 · Chile pesado": "Metal in Spanish 5 · Heavy Chile",
+"Metal en español 6 · El extremo": "Metal in Spanish 6 · The extreme",
+"Metal en español 7 · Los 25 de Rolling Stone": "Metal in Spanish 7 · Rolling Stone's 25",
+"Semana 7": "Week 7",
+"__re": [
+[
+"^(\\d+) de (\\d+) días hechos$",
+"$1 of $2 days done"
+],
+[
+"^(\\d+)% · (\\d+) de (\\d+) sesiones completadas$",
+"$1% · $2 of $3 sessions completed"
+],
+[
+"^(\\d+) de (\\d+)$",
+"$1 of $2"
+]
+]
 }
