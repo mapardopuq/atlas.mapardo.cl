@@ -1209,7 +1209,7 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
     <ul id="hab" style="max-width:68ch;padding-left:1.2em"></ul>
   </div>
 </main>
-<footer class="gut">Atlas sonoro · curaduría de <a href="#autor">Miguel Ángel Pardo</a>; investigación y redacción con apoyo de Claude. Empecé esta página en octubre de 2026 a partir de mi historial de YouTube Music y la sigo actualizando. Son notas de aprendizaje, no una enciclopedia: pueden tener errores, y las fechas de los géneros son aproximadas. · <a href="#privacidad">Privacidad</a></footer>
+<footer class="gut">Atlas sonoro · curaduría de <a href="#autor">Miguel Ángel Pardo</a>; investigación y redacción con apoyo de Claude. Empecé esta página en octubre de 2026 a partir de mi historial de YouTube Music y la sigo actualizando. Son notas de aprendizaje, no una enciclopedia: pueden tener errores, y las fechas de los géneros son aproximadas. · <a href="https://www.instagram.com/atlasonoro/" target="_blank" rel="noopener">Instagram @atlasonoro</a> · <a href="#privacidad">Privacidad</a></footer>
 
 <script>
 const G = {
@@ -7314,7 +7314,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderHist
   const mo=new MutationObserver(ms=>{for(const m of ms){for(const n of m.addedNodes){if(n.nodeType===1)cola.add(n);else if(n.parentElement)cola.add(n.parentElement)}}
     if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;mo.disconnect();cola.forEach(tr);cola.clear();obs()})}});
   const obs=()=>mo.observe(document.body,{childList:true,subtree:true});
-  fetch("en.json?v=7").then(r=>r.json()).then(j=>{D={};for(const k in j)if(k!=="__re")D[norm(k)]=j[k];RE=(j.__re||[]).map(([r,v])=>[new RegExp(r),v]);tr(document.body);obs()}).catch(()=>{});
+  fetch("en.json?v=8").then(r=>r.json()).then(j=>{D={};for(const k in j)if(k!=="__re")D[norm(k)]=j[k];RE=(j.__re||[]).map(([r,v])=>[new RegExp(r),v]);tr(document.body);obs()}).catch(()=>{});
 })();
 </script>
 <script type="module">
