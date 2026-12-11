@@ -147,12 +147,12 @@
 "Protección para que el sonido no sature.": "Protection so the sound doesn't clip.",
 "Más sobre EQ ULT →": "More about EQ ULT →",
 "Las dos son gratis y de código abierto. Funcionan en Android 9 o superior: descarga el archivo APK, ábrelo en el celular y acepta instalar apps de fuentes desconocidas.": "Both are free and open source. They run on Android 9 or newer. Download the APK file, open it on your phone and allow apps to be installed from unknown sources.",
-"Privacidad · actualizado el 10 de diciembre de 2026": "Privacy · updated December 10, 2026",
+"Privacidad · actualizado el 11 de diciembre de 2026": "Privacy · updated December 11, 2026",
 "Qué pasa con tus datos": "What happens to your data",
 "El Atlas es un proyecto personal, sin publicidad y sin fines comerciales. Aquí te cuento, en simple, qué se guarda, quién lo ve y cómo borrarlo.": "The Atlas is a personal project with no ads and no commercial purpose. Here's a plain-language look at what gets stored, who sees it and how to delete it.",
 "Si solo visitas": "If you're just visiting",
 "Puedes usar todo el Atlas sin entrar con tu cuenta. Tus marcas, notas y tu perfil quedan <b>solo en tu navegador</b>, en este aparato, y no me llegan a mí. Si borras los datos del navegador, se borran.": "You can use the whole Atlas without signing in. Your checkmarks, notes and profile stay <b>only in your browser</b>, on this device, and never reach me. If you clear your browser data, they're gone.",
-"No uso estadísticas de visitas, publicidad ni rastreadores. Igual, como en casi cualquier página, algunos servicios externos reciben datos técnicos de tu conexión (como tu dirección IP) cuando cargas el sitio: GitHub, que lo aloja; Google Fonts, por las letras, y Google Firebase, que carga el botón para entrar. Los enlaces a YouTube Music te llevan a YouTube, que tiene sus propias reglas.": "I don't use visitor analytics, ads or trackers. Still, as with almost any website, some outside services receive technical data about your connection (like your IP address) when you load the site: GitHub, which hosts it; Google Fonts, for the typefaces; and Google Firebase, which loads the sign-in button. Links to YouTube Music take you to YouTube, which has its own rules.",
+"Para saber cuántas personas visitan el Atlas uso Cloudflare Web Analytics, un contador de visitas sin cookies que no te identifica ni sigue lo que haces en otros sitios: solo me muestra totales, como visitas por día, país y páginas más vistas. No uso publicidad ni rastreadores. Además, como en casi cualquier página, algunos servicios externos reciben datos técnicos de tu conexión (como tu dirección IP) cuando cargas el sitio: GitHub, que lo aloja; Cloudflare, por el contador; Google Fonts, por las letras, y Google Firebase, que carga el botón para entrar. Los enlaces a YouTube Music te llevan a YouTube, que tiene sus propias reglas.": "To know how many people visit the Atlas I use Cloudflare Web Analytics, a cookie-free visit counter that doesn't identify you or follow what you do on other sites: it only shows me totals, like visits per day, country and most-viewed pages. I don't use ads or trackers. Also, as with almost any website, some outside services receive technical data about your connection (like your IP address) when you load the site: GitHub, which hosts it; Cloudflare, for the counter; Google Fonts, for the typefaces; and Google Firebase, which loads the sign-in button. Links to YouTube Music take you to YouTube, which has its own rules.",
 "Si entras con Google": "If you sign in with Google",
 "Al entrar, tu avance se guarda en una base de datos de Google Firebase, alojada en Santiago de Chile, para que lo veas en el computador y en el teléfono. Se guarda:": "When you sign in, your progress is saved in a Google Firebase database, hosted in Santiago, Chile, so you can see it on your computer and on your phone. What's saved:",
 "Tu <b>nombre y correo</b> de Google.": "Your Google <b>name and email</b>.",
@@ -3505,18 +3505,5 @@
 "Metal en español 6 · El extremo": "Metal in Spanish 6 · The extreme",
 "Metal en español 7 · Los 25 de Rolling Stone": "Metal in Spanish 7 · Rolling Stone's 25",
 "Semana 7": "Week 7",
-"__re": [
-[
-"^(\\d+) de (\\d+) días hechos$",
-"$1 of $2 days done"
-],
-[
-"^(\\d+)% · (\\d+) de (\\d+) sesiones completadas$",
-"$1% · $2 of $3 sessions completed"
-],
-[
-"^(\\d+) de (\\d+)$",
-"$1 of $2"
-]
-]
+"__re": [["^(\\d+) de (\\d+) días hechos$", "$1 of $2 days done"], ["^(\\d+)% · (\\d+) de (\\d+) sesiones completadas$", "$1% · $2 of $3 sessions completed"], ["^(\\d+) de (\\d+)$", "$1 of $2"]]
 }

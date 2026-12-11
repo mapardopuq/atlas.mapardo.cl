@@ -376,14 +376,14 @@ footer{max-width:1120px;margin:0 auto;padding-block:20px 40px;border-top:1px sol
     </section>
   </div>
   <div class="view" id="v-privacidad" hidden>
-    <div class="eyebrow">Privacidad · actualizado el 10 de diciembre de 2026</div>
+    <div class="eyebrow">Privacidad · actualizado el 11 de diciembre de 2026</div>
     <h2>Qué pasa con tus datos</h2>
     <p class="lede">El Atlas es un proyecto personal, sin publicidad y sin fines comerciales. Aquí te cuento, en simple, qué se guarda, quién lo ve y cómo borrarlo.</p>
 
     <section class="block">
       <h2>Si solo visitas</h2>
       <p style="max-width:70ch">Puedes usar todo el Atlas sin entrar con tu cuenta. Tus marcas, notas y tu perfil quedan <b>solo en tu navegador</b>, en este aparato, y no me llegan a mí. Si borras los datos del navegador, se borran.</p>
-      <p style="max-width:70ch">No uso estadísticas de visitas, publicidad ni rastreadores. Igual, como en casi cualquier página, algunos servicios externos reciben datos técnicos de tu conexión (como tu dirección IP) cuando cargas el sitio: GitHub, que lo aloja; Google Fonts, por las letras, y Google Firebase, que carga el botón para entrar. Los enlaces a YouTube Music te llevan a YouTube, que tiene sus propias reglas.</p>
+      <p style="max-width:70ch">Para saber cuántas personas visitan el Atlas uso Cloudflare Web Analytics, un contador de visitas sin cookies que no te identifica ni sigue lo que haces en otros sitios: solo me muestra totales, como visitas por día, país y páginas más vistas. No uso publicidad ni rastreadores. Además, como en casi cualquier página, algunos servicios externos reciben datos técnicos de tu conexión (como tu dirección IP) cuando cargas el sitio: GitHub, que lo aloja; Cloudflare, por el contador; Google Fonts, por las letras, y Google Firebase, que carga el botón para entrar. Los enlaces a YouTube Music te llevan a YouTube, que tiene sus propias reglas.</p>
     </section>
 
     <section class="block">
@@ -7314,7 +7314,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderHist
   const mo=new MutationObserver(ms=>{for(const m of ms){for(const n of m.addedNodes){if(n.nodeType===1)cola.add(n);else if(n.parentElement)cola.add(n.parentElement)}}
     if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;mo.disconnect();cola.forEach(tr);cola.clear();obs()})}});
   const obs=()=>mo.observe(document.body,{childList:true,subtree:true});
-  fetch("en.json?v=6").then(r=>r.json()).then(j=>{D={};for(const k in j)if(k!=="__re")D[norm(k)]=j[k];RE=(j.__re||[]).map(([r,v])=>[new RegExp(r),v]);tr(document.body);obs()}).catch(()=>{});
+  fetch("en.json?v=7").then(r=>r.json()).then(j=>{D={};for(const k in j)if(k!=="__re")D[norm(k)]=j[k];RE=(j.__re||[]).map(([r,v])=>[new RegExp(r),v]);tr(document.body);obs()}).catch(()=>{});
 })();
 </script>
 <script type="module">
@@ -7397,7 +7397,7 @@ async function panel() {
     const bandeja = `<section class="block"><div class="eyebrow">Recomiéndame algo</div><h2>Recomendaciones recibidas (${sug.length})</h2>${sug.length ? sug.map(x => `<div class="perfil-nota"><span class="mono" style="font-size:.76rem;color:var(--muted)">${h(TIPOS[x.tipo] || x.tipo)} · de ${h(x.nombre || "alguien")} · ${fecha(x.creado)}</span><p>${h(x.texto)}</p><button type="button" class="cuenta-btn" data-sug="${h(x.id)}" style="margin-top:6px;font-size:.72rem;padding:3px 10px">Listo, borrar</button></div>`).join("") : `<p style="color:var(--muted)">Todavía no llegan recomendaciones. Quien tenga cuenta puede enviarte una desde su perfil.</p>`}</section>`;
     const semana = Date.now() - 7 * 864e5, activos = filas.filter(f => (f.ultima?.toMillis?.() || 0) > semana).length, visitas = filas.reduce((n, f) => n + (f.visitas || 0), 0);
     v.innerHTML = `<div class="eyebrow">Panel del autor · solo tú lo ves</div><h2>Quién entró al Atlas</h2>
-      <p class="lede">Aquí aparecen solo las personas que entraron con Google. Quien visita sin iniciar sesión no queda registrado.</p>
+      <p class="lede">Aquí aparecen solo las personas que entraron con Google. Las visitas sin cuenta se cuentan aparte, sin nombres, en Cloudflare Web Analytics (dash.cloudflare.com → Análisis web → atlas.mapardo.cl).</p>
       <div class="stats"><div class="stat mono"><b>${filas.length}</b><span>personas con cuenta</span></div><div class="stat mono"><b>${activos}</b><span>entraron esta semana</span></div><div class="stat mono"><b>${visitas}</b><span>visitas en total</span></div></div>
       <div class="grid" style="margin-top:22px">${filas.map(f => { const av = Object.entries(f.avance || {}); return `<div class="card"><h3>${h(f.nombre || "Sin nombre")}</h3><p style="margin:0;color:var(--muted);font-size:.88rem;word-break:break-all">${h(f.correo)}</p>${perfilCorto(f)}<p class="mono" style="font-size:.76rem;margin:.5rem 0 0">Primera vez: ${fecha(f.primera)}<br>Última vez: ${fecha(f.ultima)}<br>Visitas: ${f.visitas || 0}</p>${av.length ? `<div class="chips" style="margin-top:8px">${av.map(([k, x]) => `<span class="chip">${h(nombreClave("atlas-" + k))}: ${x.marcas} marca${x.marcas === 1 ? "" : "s"}${x.notas ? ` · ${x.notas} nota${x.notas === 1 ? "" : "s"}` : ""}</span>`).join("")}</div>` : `<p style="font-size:.85rem;color:var(--muted);margin:.5rem 0 0">Todavía sin avance.</p>`}</div>`; }).join("")}</div>${bandeja}`;
   } catch (e) { v.innerHTML = `<h2>Quién entró al Atlas</h2><p class="lede">No se pudo cargar el panel. Prueba recargar la página.</p>`; }
@@ -7537,4 +7537,5 @@ onAuthStateChanged(auth, async u => {
 });
 pintar(); perfil(); marcarUltima(); seguir();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1e2cc27cf07e43edb23df77772e52970"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
