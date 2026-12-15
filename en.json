@@ -3505,5 +3505,23 @@
 "Metal en español 6 · El extremo": "Metal in Spanish 6 · The extreme",
 "Metal en español 7 · Los 25 de Rolling Stone": "Metal in Spanish 7 · Rolling Stone's 25",
 "Semana 7": "Week 7",
-"__re": [["^(\\d+) de (\\d+) días hechos$", "$1 of $2 days done"], ["^(\\d+)% · (\\d+) de (\\d+) sesiones completadas$", "$1% · $2 of $3 sessions completed"], ["^(\\d+) de (\\d+)$", "$1 of $2"]]
+"__re": [
+[
+"^(\\d+) de (\\d+) días hechos$",
+"$1 of $2 days done"
+],
+[
+"^(\\d+)% · (\\d+) de (\\d+) sesiones completadas$",
+"$1% · $2 of $3 sessions completed"
+],
+[
+"^(\\d+) de (\\d+)$",
+"$1 of $2"
+]
+],
+"Baladas rock": "Rock ballads",
+"Baladas rock · En inglés": "Rock ballads · In English",
+"Baladas rock · En español": "Rock ballads · In Spanish",
+"Power ballads de los 70, 80 y 90: guitarras que lloran, voces que suben y coros para cantar fuerte. Sirven también para practicar inglés: son lentas y de voz clara.": "Power ballads from the 70s, 80s and 90s: crying guitars, soaring voices and choruses to sing out loud. Also good for practising English: slow songs with clear vocals.",
+"Baladas de rock en castellano: del heavy de Rata Blanca y Mägo de Oz al rock de Soda Stereo, Héroes del Silencio, Caifanes, Maná y Los Prisioneros.": "Rock ballads in Spanish: from the heavy metal of Rata Blanca and Mägo de Oz to the rock of Soda Stereo, Héroes del Silencio, Caifanes, Maná and Los Prisioneros."
 }

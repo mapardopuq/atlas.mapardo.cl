@@ -5186,7 +5186,9 @@ const L = {"listas":[
 {"id": "PLYV80Lt55UY0", "nombre": "Metal en español 4 · Thrash y groove", "grupo": "Metal en español", "n": 15, "generos": ["thrash-metal", "groove-metal"], "desc": "Velocidad y raíz latina: Hermética, Transmetal, Malón, A.N.I.M.A.L., Brujería, Resorte, Carajo y De la Tierra.", "artistas": ["Hermética", "Transmetal", "A.N.I.M.A.L.", "Brujería", "Resorte"]},
 {"id": "PLcHqab6qbzMY", "nombre": "Metal en español 5 · Chile pesado", "grupo": "Metal en español", "n": 13, "generos": ["metal-latino", "thrash-metal"], "desc": "Metal chileno de los 80 a hoy: Criminal, Pentagram, Panzer, Necrosis, Weichafe, Mar de Grises, Hielo Negro y Dorso.", "artistas": ["Criminal", "Pentagram Chile", "Panzer", "Weichafe", "Mar de Grises"]},
 {"id": "PLQYRGy_t2Dp0", "nombre": "Metal en español 6 · El extremo", "grupo": "Metal en español", "n": 15, "generos": ["death-metal", "thrash-metal"], "desc": "Death, thrash y grind de Iberoamérica: Sepultura, Sarcófago, Criminal, Masacre, Brujería, Nervosa y Angelus Apatrida. Varias bandas cantan en inglés o portugués.", "artistas": ["Sepultura", "Sarcófago", "Masacre", "Brujería", "Nervosa"]},
-{"id": "PLbrFcPj-H6g0", "nombre": "Metal en español 7 · Los 25 de Rolling Stone", "grupo": "Metal en español", "n": 25, "generos": ["metal-latino", "heavy-metal"], "desc": "Una canción por cada uno de los 25 grandes discos del metal iberoamericano que eligió Rolling Stone en 2024, del 25 al 1.", "artistas": ["Sepultura", "Brujería", "Criminal", "Barón Rojo", "Rata Blanca"]}
+{"id": "PLbrFcPj-H6g0", "nombre": "Metal en español 7 · Los 25 de Rolling Stone", "grupo": "Metal en español", "n": 25, "generos": ["metal-latino", "heavy-metal"], "desc": "Una canción por cada uno de los 25 grandes discos del metal iberoamericano que eligió Rolling Stone en 2024, del 25 al 1.", "artistas": ["Sepultura", "Brujería", "Criminal", "Barón Rojo", "Rata Blanca"]},
+{"id": "PLbUrc4BnK4dA", "nombre": "Baladas rock · En español", "grupo": "Baladas rock", "n": 18, "generos": ["rock-argentino", "rock-chileno", "heavy-metal"], "desc": "Baladas de rock en castellano: del heavy de Rata Blanca y Mägo de Oz al rock de Soda Stereo, Héroes del Silencio, Caifanes, Maná y Los Prisioneros.", "artistas": ["Rata Blanca", "Soda Stereo", "Héroes del Silencio", "Caifanes", "Gustavo Cerati", "Maná", "Mägo de Oz", "Hombres G", "Los Prisioneros", "Los Bunkers"]},
+{"id": "PLM2VQqSgc9FY", "nombre": "Baladas rock · En inglés", "grupo": "Baladas rock", "n": 20, "generos": ["hard-rock", "heavy-metal"], "desc": "Power ballads de los 70, 80 y 90: guitarras que lloran, voces que suben y coros para cantar fuerte. Sirven también para practicar inglés: son lentas y de voz clara.", "artistas": ["Guns N' Roses", "Scorpions", "Bon Jovi", "Heart", "Skid Row", "Whitesnake", "Mötley Crüe", "Extreme", "Def Leppard", "Europe", "Warrant", "Queensrÿche", "Metallica", "Mr. Big", "Aerosmith", "Poison"]}
 ]};
 const C = {
   "playlists": [
@@ -7314,7 +7316,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderHist
   const mo=new MutationObserver(ms=>{for(const m of ms){for(const n of m.addedNodes){if(n.nodeType===1)cola.add(n);else if(n.parentElement)cola.add(n.parentElement)}}
     if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;mo.disconnect();cola.forEach(tr);cola.clear();obs()})}});
   const obs=()=>mo.observe(document.body,{childList:true,subtree:true});
-  fetch("en.json?v=9").then(r=>r.json()).then(j=>{D={};for(const k in j)if(k!=="__re")D[norm(k)]=j[k];RE=(j.__re||[]).map(([r,v])=>[new RegExp(r),v]);tr(document.body);obs()}).catch(()=>{});
+  fetch("en.json?v=10").then(r=>r.json()).then(j=>{D={};for(const k in j)if(k!=="__re")D[norm(k)]=j[k];RE=(j.__re||[]).map(([r,v])=>[new RegExp(r),v]);tr(document.body);obs()}).catch(()=>{});
 })();
 </script>
 <script type="module">
